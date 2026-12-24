@@ -88,7 +88,7 @@ button{cursor:pointer; min-height:40px}
 .core{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2px; padding:22%}
 .core .name{font-family:Orbitron,sans-serif; font-weight:900; font-size:clamp(26px,7vw,38px); letter-spacing:.34em; margin-right:-.34em;
   color:#f2fcff; text-shadow:0 0 18px rgba(56,225,255,.9)}
-.core .state{font-family:Orbitron,monospace; font-size:11px; letter-spacing:.3em; margin-right:-.3em; color:var(--cyan)}
+.core .state{font-family:Orbitron,monospace; font-size:11px; letter-spacing:.22em; margin-right:-.22em; color:var(--cyan)}
 .core .greet{color:var(--muted); font-size:15px; font-weight:600; margin-top:6px}
 .hud.listening .ring-inner{animation:pulse .8s ease-in-out infinite; background:radial-gradient(circle, rgba(61,255,176,.28), rgba(4,40,30,.35) 68%)}
 .hud.listening .core .state{color:var(--ok)}
@@ -111,6 +111,32 @@ button{cursor:pointer; min-height:40px}
 .sendbtn{background:linear-gradient(160deg,#0e6ea8,#083f66); color:#eafaff}
 .hint{color:var(--muted); font-size:14px; margin:9px 2px 0}
 .hint b{color:var(--cyan2)}
+
+/* modo conversa */
+.convo-btn{width:100%; margin-top:16px; min-height:72px; border-radius:18px; border:1px solid var(--cyan);
+  background:linear-gradient(160deg,#0e7fb8,#074a75); color:#f2fcff; display:flex; align-items:center; gap:14px;
+  padding:13px 18px; text-align:left; box-shadow:0 0 26px rgba(56,225,255,.35)}
+.convo-btn svg{width:30px;height:30px;flex:none}
+.convo-btn .t{display:block; font-family:Orbitron,sans-serif; font-weight:700; font-size:18px; letter-spacing:.08em}
+.convo-btn .s{display:block; font-size:14.5px; font-weight:600; color:#c9efff; margin-top:2px; line-height:1.35}
+.convo-btn.on{background:linear-gradient(160deg,#8c2436,#571222); border-color:var(--danger);
+  box-shadow:0 0 26px rgba(255,107,122,.4)}
+.convo-btn.on .s{color:#ffd9de}
+.convo-status{margin:10px 2px 0; text-align:center; font-weight:700; font-size:16px; color:var(--muted); min-height:24px}
+.convo-status[data-mode="listening"]{color:var(--ok)}
+.convo-status[data-mode="speaking"],.convo-status[data-mode="thinking"]{color:var(--cyan2)}
+.convo-bar{display:none; position:fixed; left:12px; right:12px; z-index:55; max-width:640px; margin:0 auto;
+  bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px);
+  align-items:center; gap:12px; background:rgba(4,26,42,.97); border:1px solid var(--ok);
+  border-radius:18px; padding:10px 10px 10px 16px; box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.convo-bar.on{display:flex}
+.convo-bar .pulse{width:11px;height:11px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);flex:none;
+  animation:pulse 1.1s ease-in-out infinite}
+.convo-bar .st{flex:1; min-width:0; font-weight:700; font-size:15.5px}
+.convo-bar button{flex:none; min-height:52px; padding:10px 22px; border-radius:14px; border:1px solid var(--danger);
+  background:linear-gradient(160deg,#8c2436,#571222); color:#fff; font-weight:800; font-size:16px}
+body.convo-on{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 104px)}
+body.convo-on .toast{bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 96px)}
 
 /* quick actions + chips */
 .quick{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:16px}
@@ -263,6 +289,15 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
             </div>
           </div>
 
+          <button type="button" class="convo-btn" id="convoBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
+            <span>
+              <span class="t" id="convoBtnTitle">Modo conversa</span>
+              <span class="s" id="convoBtnSub">Aperte uma vez e fale sem tocar em mais nada: ele ouve, responde falando e volta a ouvir sozinho.</span>
+            </span>
+          </button>
+          <p class="convo-status" id="convoStatus" data-mode="idle" aria-live="polite">Modo conversa desligado. Aperte o botão e fale sem tocar em mais nada.</p>
+
           <form class="command" id="commandForm">
             <input id="commandInput" type="text" autocomplete="off" autocapitalize="sentences"
               placeholder="Fala comigo, Mateus… ex.: anota que…" aria-label="Comando para o Jarvis">
@@ -273,7 +308,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4.5 16-3.8-6.2z"/><path d="M11.7 13.8 20 4"/></svg>
             </button>
           </form>
-          <p class="hint" id="micHint">Toque no microfone e fale, ou digite. Experimente <b>“me lembra de…”</b>, <b>“quanto é 15% de 200”</b>, <b>“temporizador de 5 minutos”</b>.</p>
+          <p class="hint" id="micHint">Ou toque no microfone pra falar uma vez só, ou digite. Experimente <b>“me lembra de…”</b>, <b>“quanto é 15% de 200”</b>, <b>“temporizador de 5 minutos”</b>.</p>
 
           <div class="quick">
             <button type="button" data-quick="note">
@@ -435,6 +470,12 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
   </section>
 </div>
 
+<div class="convo-bar" id="convoBar">
+  <span class="pulse" aria-hidden="true"></span>
+  <span class="st" id="convoBarStatus">Ouvindo… pode falar.</span>
+  <button type="button" id="convoStopBtn">Parar</button>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <nav class="tabs" aria-label="Navegação do Jarvis">
@@ -542,7 +583,11 @@ function showView(v){
   if(v==="memory") renderStats();
 }
 document.querySelectorAll("nav.tabs button").forEach(function(b){
-  b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
+  b.addEventListener("click", function(){
+    var v = b.getAttribute("data-view");
+    if(v !== "home" && convoOn) stopConvo(); /* sem botão de parar à vista, não fica ouvindo escondido */
+    showView(v);
+  });
 });
 
 /* ---------- relógio / saudação ---------- */
@@ -560,14 +605,59 @@ function tickClock(){
 }
 setInterval(tickClock, 20000);
 
-/* ---------- voz: falar ---------- */
-var speaking = false;
+/* ---------- voz: falar + ouvir + modo conversa ----------
+   Fluxo do modo conversa: aperta uma vez (permissão do microfone) →
+   ouve → entende → responde falando → volta a ouvir sozinho.
+   Enquanto ele fala, o reconhecimento fica PAUSADO pra ele não ouvir
+   a própria voz; ao terminar de falar, a escuta religa sozinha. */
+var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var speaking = false, listening = false, convoOn = false;
+var recog = null, recogMode = null;
+var heardFinal = "", heardInterim = "", suppressHeard = false;
+var consecutiveErrors = 0, noSpeechCount = 0;
+var restartTimer = null, speechWatchdog = null, speechResumeInt = null, speechSeq = 0;
+var pendingConvoStart = false, pendingSingleStart = false;
+var greetedThisSession = false, interacted = false;
+
 function setHud(mode, label){
   var hud = $("hud");
   hud.classList.remove("listening","speaking","thinking");
   if(mode) hud.classList.add(mode);
   $("hudState").textContent = label || "PRONTO";
 }
+function idleDetail(){
+  return Recognition
+    ? "Modo conversa desligado. Aperte o botão e fale sem tocar em mais nada."
+    : "Neste navegador não consigo ouvir direto. Toque no campo, aperte o microfone do teclado, dite e envie — eu respondo falando.";
+}
+function setVoiceStatus(mode, label, detail){
+  setHud(mode === "listening" ? "listening" :
+         mode === "speaking" ? "speaking" :
+         mode === "thinking" ? "thinking" : null, label);
+  var txt = detail || label;
+  var cs = $("convoStatus");
+  if(cs){ cs.textContent = txt; cs.setAttribute("data-mode", mode); }
+  var bs = $("convoBarStatus");
+  if(bs) bs.textContent = txt;
+}
+function updateConvoUI(){
+  var btn = $("convoBtn");
+  btn.classList.toggle("on", convoOn);
+  btn.setAttribute("aria-pressed", String(convoOn));
+  $("convoBtnTitle").textContent = convoOn ? "Parar conversa" : "Modo conversa";
+  $("convoBtnSub").textContent = convoOn
+    ? "Ele está ouvindo e respondendo sem você apertar nada. Toque aqui para parar."
+    : (Recognition
+        ? "Aperte uma vez e fale sem tocar em mais nada: ele ouve, responde falando e volta a ouvir sozinho."
+        : "Sem microfone direto neste navegador — toque para ver como ditar pelo teclado.");
+  $("convoBar").classList.toggle("on", convoOn);
+  document.body.classList.toggle("convo-on", convoOn);
+  if(!Recognition){
+    $("micHint").innerHTML = "Neste navegador o microfone direto não está disponível — toque no campo e use o <b>microfone do teclado</b> pra ditar, ou digite. Eu respondo falando do mesmo jeito.";
+  }
+}
+
+/* ----- falar (pt-BR, voz do aparelho) ----- */
 function pickVoice(){
   if(!("speechSynthesis" in window)) return null;
   var vs = speechSynthesis.getVoices() || [];
@@ -575,17 +665,72 @@ function pickVoice(){
   return pt.filter(function(v){ return /pt[-_]BR/i.test(v.lang); })[0] || pt[0] || null;
 }
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+
+function pauseListeningForSpeech(){
+  /* pausa a escuta enquanto fala, pra não ouvir a própria voz */
+  if(recog){
+    suppressHeard = true;
+    try{ recog.stop(); }catch(e){}
+  }
+}
+function scheduleRestart(delay){
+  clearTimeout(restartTimer);
+  if(!convoOn) return;
+  restartTimer = setTimeout(function(){
+    if(convoOn && !speaking && !listening) startListening("convo");
+  }, delay || 400);
+}
+function finishSpeech(id){
+  if(id !== speechSeq) return; /* fala antiga/cancelada: ignora */
+  speaking = false;
+  clearTimeout(speechWatchdog);
+  if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
+  if(pendingConvoStart){ pendingConvoStart = false; activateConvo(); return; }
+  if(pendingSingleStart){ pendingSingleStart = false; startListening("single"); return; }
+  if(convoOn){
+    setVoiceStatus("thinking", "OUVINDO…", "Voltando a ouvir…");
+    scheduleRestart(450); /* folga pro eco da própria voz sumir */
+  } else {
+    setVoiceStatus("idle", "PRONTO", idleDetail());
+  }
+}
 function speak(text){
-  if(!state.prefs.voice || !text || !("speechSynthesis" in window)) return;
+  text = String(text == null ? "" : text).trim();
+  if(!text || !state.prefs.voice || !("speechSynthesis" in window)){
+    /* nada falado (voz desligada/sem TTS): a conversa continua mesmo assim */
+    var idleId = ++speechSeq;
+    setTimeout(function(){ finishSpeech(idleId); }, 60);
+    return;
+  }
+  pauseListeningForSpeech();
+  var myId = ++speechSeq;
   try{
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = "pt-BR"; u.rate = 1.02; u.pitch = 0.92;
     var v = pickVoice(); if(v) u.voice = v;
-    u.onstart = function(){ speaking = true; setHud("speaking","FALANDO"); };
-    u.onend = u.onerror = function(){ speaking = false; if(!listening) setHud(null,"PRONTO"); };
+    u.onstart = function(){
+      if(myId !== speechSeq) return;
+      speaking = true;
+      setVoiceStatus("speaking", "FALANDO…", "Falando…");
+    };
+    u.onend = u.onerror = function(){ finishSpeech(myId); };
+    speaking = true;
+    setVoiceStatus("speaking", "FALANDO…", "Falando…");
     speechSynthesis.speak(u);
-  }catch(e){ /* voz indisponível: segue só no texto */ }
+    /* alguns navegadores travam o onend: watchdog destrava e religa a escuta */
+    clearTimeout(speechWatchdog);
+    speechWatchdog = setTimeout(function(){
+      if(myId === speechSeq && speaking){
+        try{ speechSynthesis.cancel(); }catch(e){}
+        finishSpeech(myId);
+      }
+    }, Math.min(60000, 2500 + text.length * 95));
+    if(speechResumeInt) clearInterval(speechResumeInt);
+    speechResumeInt = setInterval(function(){
+      if(myId === speechSeq && speaking && speechSynthesis.paused) speechSynthesis.resume();
+    }, 4000);
+  }catch(e){ finishSpeech(myId); }
 }
 function renderVoiceToggles(){
   var on = !!state.prefs.voice;
@@ -595,62 +740,194 @@ function renderVoiceToggles(){
 }
 function setVoice(on, announce){
   state.prefs.voice = on; save(); renderVoiceToggles();
-  if(!on && "speechSynthesis" in window) speechSynthesis.cancel();
+  if(!on){
+    speechSeq++; speaking = false;
+    clearTimeout(speechWatchdog);
+    if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    if(convoOn) scheduleRestart(400);
+    else setVoiceStatus("idle", "PRONTO", idleDetail());
+  }
   if(announce) jarvisSay(on ? "Voz ligada, " + name() + "." : "Voz desligada. Sigo respondendo por texto.");
 }
 $("voiceToggle").addEventListener("click", function(){ setVoice(!state.prefs.voice, true); });
 $("voiceToggle2").addEventListener("click", function(){ setVoice(!state.prefs.voice, false); toast(state.prefs.voice ? "Voz ligada." : "Voz desligada."); });
 
-/* ---------- voz: ouvir ---------- */
-var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-var recog = null, listening = false;
-if(!Recognition){
-  $("micHint").innerHTML = "Neste navegador o microfone direto não está disponível — toque no campo e use o <b>microfone do teclado</b> pra ditar, ou digite. No Safari do iPhone, o ditado do teclado funciona igual.";
+/* ----- ouvir (uma vez ou em conversa contínua) ----- */
+function showUnsupported(){
+  convoOn = false; updateConvoUI();
+  setVoiceStatus("idle", "PRONTO", idleDetail());
+  $("commandInput").focus();
+  toast("Dite pelo microfone do teclado — eu respondo falando.");
 }
-$("micBtn").addEventListener("click", function(){
-  if(listening && recog){ recog.stop(); return; }
-  if(!Recognition){
-    $("commandInput").focus();
-    toast("Use o microfone do teclado pra ditar aqui.");
-    return;
+function startListening(mode){
+  if(speaking){
+    if(convoOn) setVoiceStatus("speaking", "FALANDO…", "Falando…");
+    return; /* finishSpeech religa a escuta */
   }
-  try{
-    recog = new Recognition();
-    recog.lang = "pt-BR";
-    recog.interimResults = true;
-    recog.continuous = false;
-    var finalText = "";
-    recog.onstart = function(){
-      listening = true;
-      $("micBtn").classList.add("listening");
-      setHud("listening","OUVINDO");
-      $("commandInput").placeholder = "Ouvindo… pode falar";
-    };
-    recog.onresult = function(ev){
-      var interim = "";
-      for(var i = ev.resultIndex; i < ev.results.length; i++){
-        if(ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
-        else interim += ev.results[i][0].transcript;
+  if(listening || recog) return;
+  if(!Recognition){ showUnsupported(); return; }
+  clearTimeout(restartTimer);
+  heardFinal = ""; heardInterim = ""; suppressHeard = false;
+  var r;
+  try{ r = new Recognition(); }
+  catch(e){ recogFailed(mode); return; }
+  recog = r; recogMode = mode;
+  r.lang = "pt-BR";
+  r.interimResults = true;
+  r.continuous = false; /* cada turno é uma escuta; no modo conversa ela religa sozinha */
+  try{ r.maxAlternatives = 1; }catch(e){}
+  r.onstart = function(){
+    if((mode === "convo" && !convoOn) || speaking){
+      /* parou (ou começou a falar) enquanto o microfone ainda ligava */
+      suppressHeard = true;
+      try{ r.stop(); }catch(e){}
+      return;
+    }
+    listening = true;
+    $("micBtn").classList.add("listening");
+    $("commandInput").placeholder = "Ouvindo… pode falar";
+    setVoiceStatus("listening", "OUVINDO…", "Ouvindo… pode falar, " + name() + ".");
+    r._watch = setTimeout(function(){
+      if(recog === r && listening){ try{ r.stop(); }catch(e){} }
+    }, 25000);
+  };
+  r.onresult = function(ev){
+    var interim = "";
+    for(var i = ev.resultIndex; i < ev.results.length; i++){
+      if(ev.results[i].isFinal) heardFinal += ev.results[i][0].transcript;
+      else interim += ev.results[i][0].transcript;
+    }
+    heardInterim = interim;
+    if(heardFinal || interim){ consecutiveErrors = 0; noSpeechCount = 0; }
+    $("commandInput").value = (heardFinal + interim).trim();
+  };
+  r.onerror = function(ev){ r._error = ev.error || "erro"; };
+  r.onend = function(){
+    clearTimeout(r._watch);
+    listening = false;
+    $("micBtn").classList.remove("listening");
+    if(recog === r) recog = null;
+    $("commandInput").placeholder = "Fala comigo, " + name() + "… ex.: anota que…";
+    var err = r._error || null;
+    var said = suppressHeard ? "" : (heardFinal.trim() || heardInterim.trim());
+    heardFinal = ""; heardInterim = ""; suppressHeard = false;
+
+    if(err === "not-allowed" || err === "service-not-allowed"){
+      if(convoOn){ convoOn = false; updateConvoUI(); }
+      setVoiceStatus("idle", "PRONTO",
+        "Microfone bloqueado. Libere o acesso ao microfone nas configurações do navegador, ou dite pelo microfone do teclado.");
+      toast("Microfone bloqueado — libere o acesso ou dite pelo teclado.");
+      return;
+    }
+    if(said){
+      $("commandInput").value = "";
+      setVoiceStatus("thinking", "PENSANDO…", "Pensando…");
+      handleUserText(said); /* a resposta falada religa a escuta ao terminar */
+      return;
+    }
+    if(speaking) return; /* pausado pra falar; finishSpeech religa */
+    if(convoOn){
+      if(err === "no-speech"){
+        noSpeechCount++;
+        if(noSpeechCount >= 10){
+          stopConvo({ detail: "Parei de ouvir porque ficou quieto por um tempo. Aperte Modo conversa pra voltar a conversar." });
+          return;
+        }
+        scheduleRestart(500);
+      } else if(err && err !== "aborted"){
+        consecutiveErrors++;
+        if(consecutiveErrors >= 5){
+          stopConvo({ detail: "Tive problema pra ouvir várias vezes e pausei o modo conversa. Aperte Modo conversa pra tentar de novo, ou dite pelo teclado." });
+          return;
+        }
+        setVoiceStatus("thinking", "OUVINDO…", "Não ouvi direito — tentando de novo…");
+        scheduleRestart(Math.min(4000, 700 * consecutiveErrors));
+      } else {
+        scheduleRestart(350);
       }
-      $("commandInput").value = (finalText + interim).trim();
-    };
-    recog.onerror = function(ev){
-      if(ev.error === "not-allowed" || ev.error === "service-not-allowed")
-        toast("Microfone bloqueado. Libere o acesso ou dite pelo teclado.");
-      else if(ev.error !== "aborted" && ev.error !== "no-speech")
-        toast("Não consegui ouvir agora. Tenta de novo ou digita.");
-    };
-    recog.onend = function(){
-      listening = false;
-      $("micBtn").classList.remove("listening");
-      setHud(null,"PRONTO");
-      $("commandInput").placeholder = "Fala comigo, " + name() + "… ex.: anota que…";
-      var said = $("commandInput").value.trim();
-      if(said){ $("commandInput").value = ""; handleUserText(said); }
-    };
-    recog.start();
-  }catch(e){ toast("Microfone indisponível agora. Digita pra mim."); }
+    } else {
+      setVoiceStatus("idle", "PRONTO", idleDetail());
+      if(err === "no-speech") toast("Não ouvi nada. Tenta de novo ou digita.");
+      else if(err && err !== "aborted") toast("Não consegui ouvir agora. Tenta de novo ou digita.");
+    }
+  };
+  try{ r.start(); }
+  catch(e){
+    if(recog === r) recog = null;
+    listening = false;
+    recogFailed(mode);
+  }
+}
+function recogFailed(mode){
+  if(convoOn){
+    consecutiveErrors++;
+    if(consecutiveErrors >= 5){
+      stopConvo({ detail: "Tive problema pra ouvir várias vezes e pausei o modo conversa. Aperte Modo conversa pra tentar de novo, ou dite pelo teclado." });
+      return;
+    }
+    setVoiceStatus("thinking", "OUVINDO…", "Não ouvi direito — tentando de novo…");
+    scheduleRestart(Math.min(4000, 700 * consecutiveErrors));
+  } else {
+    setVoiceStatus("idle", "PRONTO", idleDetail());
+    toast("Microfone indisponível agora. Digita pra mim.");
+  }
+}
+
+/* ----- modo conversa: ligar / parar ----- */
+function activateConvo(){
+  if(!Recognition){ showUnsupported(); return false; }
+  convoOn = true;
+  consecutiveErrors = 0; noSpeechCount = 0;
+  updateConvoUI();
+  if(speaking) setVoiceStatus("speaking", "FALANDO…", "Falando…");
+  else startListening("convo"); /* este toque é o que pede a permissão do microfone */
+  return true;
+}
+function stopConvo(opts){
+  opts = opts || {};
+  convoOn = false; pendingConvoStart = false;
+  clearTimeout(restartTimer);
+  if(recog){
+    suppressHeard = true;
+    try{ recog.stop(); }catch(e){}
+  }
+  speechSeq++; speaking = false;
+  clearTimeout(speechWatchdog);
+  if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  updateConvoUI();
+  setVoiceStatus("idle", "PRONTO", opts.detail || idleDetail());
+}
+$("convoBtn").addEventListener("click", function(){
+  if(convoOn) stopConvo();
+  else activateConvo();
 });
+$("convoStopBtn").addEventListener("click", function(){ stopConvo(); });
+$("micBtn").addEventListener("click", function(){
+  if(convoOn){ stopConvo(); return; }
+  if(listening && recog){ try{ recog.stop(); }catch(e){} return; }
+  if(!Recognition){ showUnsupported(); return; }
+  if(speaking){ pendingSingleStart = true; return; } /* espera a saudação acabar */
+  startListening("single");
+});
+
+/* ----- primeira interação: o navegador só deixa falar depois de um toque ----- */
+function firstInteraction(ev){
+  if(interacted) return;
+  interacted = true;
+  try{ if("speechSynthesis" in window) speechSynthesis.resume(); }catch(e){}
+  if(!state.prefs.voice || greetedThisSession) return;
+  var t = ev && ev.target;
+  if(t && t.closest && t.closest("#voiceToggle,#voiceToggle2")) return;
+  greetedThisSession = true;
+  var viaConvo = !!(t && t.closest && t.closest("#convoBtn"));
+  speak(greeting() + ", " + name() + ". " + (viaConvo
+    ? "Tô aqui, pode falar."
+    : "Tô aqui. Aperte Modo conversa e fala comigo sem tocar em mais nada."));
+}
+document.addEventListener("pointerdown", firstInteraction, true);
+document.addEventListener("keydown", firstInteraction, true);
 
 /* ---------- conversa ---------- */
 function renderChat(){
@@ -1108,6 +1385,9 @@ $("downloadAppBtn").addEventListener("click", function(){
     var el = clone.querySelector(sel); if(el) el.innerHTML = "";
   });
   var banner = clone.querySelector("#banner"); if(banner){ banner.classList.remove("on"); banner.textContent = ""; }
+  var cbar = clone.querySelector("#convoBar"); if(cbar) cbar.classList.remove("on");
+  var cbtn = clone.querySelector("#convoBtn"); if(cbtn){ cbtn.classList.remove("on"); cbtn.setAttribute("aria-pressed","false"); }
+  var cbody = clone.querySelector("body"); if(cbody) cbody.classList.remove("convo-on");
   download("jarvis.html", "<!doctype html>\n" + clone.outerHTML, "text/html;charset=utf-8");
   toast("Jarvis baixado como arquivo único.");
 });
@@ -1161,6 +1441,7 @@ function listText(items, render){
 
 function helpText(){
   return "Posso fazer isso aqui no aparelho, " + name() + ":\n" +
+    "• Modo conversa — aperta o botão uma vez e fala sem tocar em nada: ouço, respondo falando e volto a ouvir sozinho\n" +
     "• “Anota que…” — guardo uma nota\n" +
     "• “Me lembra de… amanhã às 9h” — crio lembrete com aviso\n" +
     "• “Guarda que…” — memorizo um fato seu\n" +
@@ -1212,6 +1493,18 @@ function localBrain(raw){
       "Qual é o cúmulo do assistente local? Lembrar de tudo sem sair do bolso."
     ];
     return { text: jokes[Math.floor(Math.random()*jokes.length)] };
+  }
+
+  /* modo conversa */
+  if(/(desliga|encerra|para|pausa|sai d[eo]).*modo conversa|para de ouvir|pode parar de ouvir/.test(n)){
+    if(convoOn) stopConvo();
+    return { text: "Modo conversa desligado, " + name() + ". Quando quiser, aperta o botão Modo conversa de novo." };
+  }
+  if(/(ativa|liga|inicia|comeca|entra n[eo]|quero).*modo conversa|^modo conversa$/.test(n)){
+    if(!Recognition)
+      return { text: "Neste navegador eu não consigo ouvir direto, " + name() + ". Toca no campo, aperta o microfone do teclado, dita e envia — eu respondo falando do mesmo jeito." };
+    pendingConvoStart = true; /* liga assim que terminar de falar esta resposta */
+    return { text: "Modo conversa ligado, " + name() + ". Pode falar: eu ouço, respondo falando e volto a ouvir sozinho." };
   }
 
   /* voz */
@@ -1433,16 +1726,14 @@ function externalBrain(text){
 function handleUserText(raw){
   var text = raw.trim(); if(!text) return;
   pushMessage("user", text);
-  setHud("thinking","PENSANDO");
+  setVoiceStatus("thinking", "PENSANDO…", "Pensando…");
   var reply = null;
   try{ reply = localBrain(text); }catch(e){ reply = null; }
   if(reply){
-    setHud(null,"PRONTO");
-    jarvisSay(reply.text, reply);
+    jarvisSay(reply.text, reply); /* falar a resposta; no modo conversa, a escuta religa ao terminar */
     return;
   }
   externalBrain(text).then(function(ext){
-    setHud(null,"PRONTO");
     if(ext && ext !== "__erro__"){ jarvisSay(ext); return; }
     var extra = ext === "__erro__"
       ? " Tentei o cérebro externo configurado, mas ele não respondeu."
@@ -1493,14 +1784,25 @@ $("chips").addEventListener("click", function(ev){
 });
 
 /* ---------- início ---------- */
+/* voz ligada por padrão: nesta atualização ela volta ligada uma vez,
+   mesmo se tiver sido desligada sem querer antes */
+if(!state.prefs.voiceFixV2){
+  state.prefs.voice = true;
+  state.prefs.voiceFixV2 = true;
+  save();
+}
 syncPrefsUI();
 renderAll();
+updateConvoUI();
 if(!state.messages.length){
+  /* sem falar ainda: o navegador só libera a voz depois do primeiro toque,
+     e é aí que a saudação é falada (ver firstInteraction) */
   jarvisSay(greeting() + ", " + name() + ". Sou o Jarvis — moro neste aparelho e minha memória fica só aqui, sem nuvem e sem preocupação.\n" +
-    "Fala comigo pelo microfone ou digita: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”, “cria um texto chamado…”.\n" +
+    "Aperte o botão Modo conversa uma vez e fale sem tocar em mais nada: eu ouço, respondo falando e volto a ouvir sozinho. Ou digita: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”.\n" +
     "Diga “ajuda” pra ver tudo que eu faço.",
-    { speak: greeting() + ", " + name() + ". Sou o Jarvis. Minha memória fica só neste aparelho. Diga ajuda pra ver o que eu faço." });
+    { speak: "" });
 }
+setVoiceStatus("idle", "PRONTO", idleDetail());
 checkReminders();
 
 /* service worker (offline) — registrado com tolerância: em alguns
