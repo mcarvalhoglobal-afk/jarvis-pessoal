@@ -231,14 +231,34 @@ ol.steps{margin:8px 0 0; padding-left:22px} ol.steps li{margin:5px 0}
 .toggle[aria-pressed="true"]{background:rgba(10,90,140,.9)}
 .toggle[aria-pressed="true"]::after{left:30px; background:var(--cyan2); box-shadow:0 0 14px rgba(56,225,255,.8)}
 
+/* guia: o que faz / conectar no telefone */
+.guide-cols{display:grid; gap:16px}
+@media(min-width:820px){.guide-cols{grid-template-columns:1fr 1fr}}
+.guide-cols h3{font-family:Orbitron,sans-serif; font-size:13px; letter-spacing:.2em; color:var(--cyan2); margin:2px 0 8px}
+.guide-cols p,.guide-cols li{font-size:15.5px}
+.guide-cols ul,.guide-cols ol{margin:6px 0; padding-left:21px}
+.guide-cols li{margin:5px 0}
+.guide-cols b{color:var(--cyan2)}
+.warnbox{border:1px solid rgba(255,209,102,.55); background:rgba(52,38,4,.45); border-radius:14px; padding:12px 14px; margin-top:12px; font-size:15px}
+.warnbox b{color:var(--warn)}
+.conn-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:12px}
+@media(max-width:520px){.conn-grid{grid-template-columns:repeat(2,1fr)}}
+.conn-grid button{min-width:0; background:var(--panel2); border:1px solid var(--line2); border-radius:16px; padding:12px 6px;
+  display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; font-size:15px; color:var(--text)}
+.conn-grid button svg{width:22px;height:22px;color:var(--cyan)}
+.conn-grid button:active{border-color:var(--cyan)}
+.diag{border:1px solid var(--line2); border-radius:16px; padding:14px 16px; background:rgba(6,26,42,.7); font-size:15.5px}
+.diag div{padding:4px 0}
+.diag b{color:var(--cyan2)}
+
 /* banner + toast */
 .banner{display:none; margin-bottom:14px; border:1px solid rgba(255,209,102,.65); background:rgba(52,38,4,.65);
   border-radius:16px; padding:13px 16px; font-weight:600}
 .banner.on{display:block}
 .toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; z-index:60;
   bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 16px);
-  background:rgba(6,34,54,.97); border:1px solid var(--cyan); color:var(--text); border-radius:999px;
-  padding:10px 20px; font-weight:700; transition:.25s; max-width:92vw; text-align:center}
+  background:rgba(6,34,54,.97); border:1px solid var(--cyan); color:var(--text); border-radius:18px;
+  padding:11px 18px; font-weight:700; font-size:15px; line-height:1.4; transition:.25s; max-width:min(92vw,480px); text-align:center}
 .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 
 /* bottom nav */
@@ -341,6 +361,51 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
         <div class="chat" id="chat" aria-live="polite"></div>
       </div>
     </div>
+
+    <div class="panel" style="margin-top:18px" id="guidePanel">
+      <h2>O QUE O JARVIS FAZ</h2>
+      <p class="sub">Ele mora neste aparelho: a memória dele é a memória do seu celular, sem nuvem. Aqui está tudo que ele faz — e o que ele não faz, sem enrolação.</p>
+      <div class="guide-cols">
+        <div>
+          <h3>COMO A VOZ FUNCIONA</h3>
+          <ol>
+            <li>Aperte <b>Modo conversa</b> uma vez e permita o microfone se o iPhone perguntar.</li>
+            <li>Fale normal e pare de falar no fim da frase — é assim que ele entende que você terminou.</li>
+            <li>Ele responde <b>falando</b> e volta a ouvir sozinho, sem você apertar mais nada.</li>
+            <li>Pra parar: aperte <b>Parar</b> ou diga <b>“desliga o modo conversa”</b>.</li>
+          </ol>
+          <div class="warnbox"><b>Se ele não te ouvir:</b> no app da tela de início o iPhone costuma bloquear o microfone. Abra o mesmo link no <b>Safari</b> e aperte Modo conversa lá — ou toque no campo de texto e dite pelo <b>microfone do teclado</b>, que ele responde falando do mesmo jeito. Ele não ouve com o app fechado ou a tela apagada, e não acorda sozinho quando você chama “Jarvis”: precisa apertar o botão uma vez.</div>
+          <h3 style="margin-top:16px">SOZINHO, AQUI NO APARELHO</h3>
+          <ul>
+            <li><b>Anota</b> — “anota que…” · <b>Lembra</b> — “me lembra de… amanhã às 9h”</li>
+            <li><b>Memoriza fatos</b> — “guarda que…” · “o que você sabe de mim?”</li>
+            <li><b>Calcula</b> — “quanto é 15% de 200” · <b>Cronômetro e temporizador</b></li>
+            <li><b>Cria e edita textos e páginas</b>, com prévia e download do arquivo</li>
+            <li><b>Backup</b> da memória inteira na aba Memória — exportar, importar, apagar</li>
+          </ul>
+        </div>
+        <div>
+          <h3>CONECTAR NO TELEFONE</h3>
+          <p>Ele prepara a ação e você confirma com um toque — é assim que um app de navegador consegue falar com o resto do celular:</p>
+          <ul>
+            <li><b>“Manda WhatsApp para 62 99999-9999 dizendo oi”</b> — abre a conversa pronta pra enviar</li>
+            <li><b>“Liga para 62 99999-9999”</b> · <b>“Manda SMS para… dizendo…”</b></li>
+            <li><b>“Como chego em…”</b> — abre a rota no mapa · <b>“Toca… no Spotify”</b></li>
+            <li><b>“Cria evento amanhã às 15h reunião”</b> — baixa o evento pra adicionar no calendário</li>
+            <li><b>“Abre o Instagram / YouTube / Gmail…”</b> e qualquer site</li>
+          </ul>
+          <div class="conn-grid">
+            <button type="button" data-conn="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</button>
+            <button type="button" data-conn="ligar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>Ligar</button>
+            <button type="button" data-conn="maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>Mapa / rota</button>
+            <button type="button" data-conn="spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Spotify</button>
+            <button type="button" data-conn="evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendário</button>
+            <button type="button" data-conn="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>E-mail</button>
+          </div>
+          <div class="warnbox"><b>O limite, pra você não esperar milagre:</b> ele não lê suas conversas do WhatsApp ou do Instagram, não entra nos outros apps nem controla o celular sozinho, e não acessa seus contatos ou fotos — por isso pede o número quando você manda ligar ou mandar mensagem. Quem confirma cada ação é você, com um toque.</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ NOTAS ============ -->
@@ -429,6 +494,14 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
       <input class="field" id="brainUrl" type="url" inputmode="url" placeholder="Ex.: http://192.168.0.10:8000/chat" aria-label="Endereço do cérebro externo">
       <p class="hint">Deixe vazio para o Jarvis pensar só no aparelho. Se um dia você ligar um OpenJarvis no seu computador e colar o endereço aqui, só as perguntas que o cérebro local não entende são mandadas para lá.</p>
       <div class="btnrow"><button class="btn" type="button" id="brainSaveBtn">Salvar endereço</button></div>
+
+      <h2 style="margin-top:26px">DIAGNÓSTICO DA VOZ</h2>
+      <p class="sub">Se ele não te ouvir ou não responder falando, é aqui que aparece o motivo.</p>
+      <div class="diag" id="voiceDiag"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="testVoiceBtn">Testar a voz dele</button>
+        <button class="btn" type="button" id="testMicBtn">Testar o microfone</button>
+      </div>
 
       <h2 style="margin-top:26px">O QUE ELE SABE DE VOCÊ</h2>
       <p class="sub">Fatos que você mandou guardar (“guarda que…”, “lembra que…”).</p>
@@ -611,10 +684,29 @@ setInterval(tickClock, 20000);
    Enquanto ele fala, o reconhecimento fica PAUSADO pra ele não ouvir
    a própria voz; ao terminar de falar, a escuta religa sozinha. */
 var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var isStandalone = !!(window.navigator.standalone ||
+  (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+/* No iPhone, o reconhecimento de voz costuma ser bloqueado no app da tela
+   de início e dentro de outros apps — no Safari ele funciona. Quando isso
+   acontece, a escuta fecha na hora; detectamos e avisamos em vez de
+   ficar tentando em silêncio. */
+function micBlockedHint(){
+  if(isIOS && isStandalone)
+    return "O iPhone bloqueou o microfone aqui no app da tela de início. Abra o mesmo link no Safari e aperte Modo conversa lá — ou dite pelo microfone do teclado, que eu respondo falando.";
+  if(isIOS)
+    return "Não consegui usar o microfone aqui. Confira em Ajustes > Safari > Microfone (permitir) e se o ditado está ligado, ou dite pelo microfone do teclado.";
+  return "Não consegui usar o microfone aqui. Libere o acesso ao microfone nas configurações do navegador, ou dite pelo microfone do teclado.";
+}
+function showBanner(text){
+  var b = $("banner"); b.textContent = text; b.classList.add("on");
+}
 var speaking = false, listening = false, convoOn = false;
 var recog = null, recogMode = null;
 var heardFinal = "", heardInterim = "", suppressHeard = false;
-var consecutiveErrors = 0, noSpeechCount = 0;
+var consecutiveErrors = 0, noSpeechCount = 0, instantEnds = 0;
+var lastVoiceError = "", recogStartedAt = 0, currentUtterance = null;
 var restartTimer = null, speechWatchdog = null, speechResumeInt = null, speechSeq = 0;
 var pendingConvoStart = false, pendingSingleStart = false;
 var greetedThisSession = false, interacted = false;
@@ -694,6 +786,18 @@ function finishSpeech(id){
     setVoiceStatus("idle", "PRONTO", idleDetail());
   }
 }
+function chunkSpeech(text){
+  /* frases curtas: o iPhone corta fala longa e às vezes nunca avisa que terminou */
+  var parts = String(text).match(/[^.!?…\n]+[.!?…]*/g) || [String(text)];
+  var chunks = [], cur = "";
+  parts.forEach(function(part){
+    part = part.trim(); if(!part) return;
+    if((cur + " " + part).trim().length > 170 && cur){ chunks.push(cur.trim()); cur = part; }
+    else cur = (cur + " " + part).trim();
+  });
+  if(cur) chunks.push(cur.trim());
+  return chunks.length ? chunks : [String(text)];
+}
 function speak(text){
   text = String(text == null ? "" : text).trim();
   if(!text || !state.prefs.voice || !("speechSynthesis" in window)){
@@ -704,33 +808,43 @@ function speak(text){
   }
   pauseListeningForSpeech();
   var myId = ++speechSeq;
-  try{
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
+  var chunks = chunkSpeech(text), idx = 0;
+  speaking = true;
+  setVoiceStatus("speaking", "FALANDO…", "Falando…");
+  function next(){
+    if(myId !== speechSeq) return; /* fala cancelada/trocada */
+    if(idx >= chunks.length){ currentUtterance = null; finishSpeech(myId); return; }
+    var u = new SpeechSynthesisUtterance(chunks[idx++]);
+    currentUtterance = u; /* segura a referência: sem isso alguns navegadores perdem a fala */
     u.lang = "pt-BR"; u.rate = 1.02; u.pitch = 0.92;
     var v = pickVoice(); if(v) u.voice = v;
     u.onstart = function(){
-      if(myId !== speechSeq) return;
-      speaking = true;
-      setVoiceStatus("speaking", "FALANDO…", "Falando…");
+      if(myId === speechSeq) setVoiceStatus("speaking", "FALANDO…", "Falando…");
     };
-    u.onend = u.onerror = function(){ finishSpeech(myId); };
-    speaking = true;
-    setVoiceStatus("speaking", "FALANDO…", "Falando…");
-    speechSynthesis.speak(u);
-    /* alguns navegadores travam o onend: watchdog destrava e religa a escuta */
-    clearTimeout(speechWatchdog);
-    speechWatchdog = setTimeout(function(){
-      if(myId === speechSeq && speaking){
-        try{ speechSynthesis.cancel(); }catch(e){}
-        finishSpeech(myId);
-      }
-    }, Math.min(60000, 2500 + text.length * 95));
-    if(speechResumeInt) clearInterval(speechResumeInt);
-    speechResumeInt = setInterval(function(){
-      if(myId === speechSeq && speaking && speechSynthesis.paused) speechSynthesis.resume();
-    }, 4000);
-  }catch(e){ finishSpeech(myId); }
+    u.onend = u.onerror = function(){ if(myId === speechSeq) next(); };
+    try{ speechSynthesis.speak(u); }
+    catch(e){ finishSpeech(myId); }
+  }
+  /* Só cancela se já houver fala — cancelar e falar no mesmo instante
+     faz o iPhone engolir a fala em silêncio. Se cancelou, espera um pouco. */
+  var wasBusy = false;
+  try{ wasBusy = speechSynthesis.speaking || speechSynthesis.pending; }catch(e){}
+  if(wasBusy){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    setTimeout(next, 220);
+  } else next();
+  /* alguns navegadores travam o onend: watchdog destrava e religa a escuta */
+  clearTimeout(speechWatchdog);
+  speechWatchdog = setTimeout(function(){
+    if(myId === speechSeq && speaking){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      finishSpeech(myId);
+    }
+  }, Math.min(90000, 4000 + text.length * 110));
+  if(speechResumeInt) clearInterval(speechResumeInt);
+  speechResumeInt = setInterval(function(){
+    if(myId === speechSeq && speaking && speechSynthesis.paused) speechSynthesis.resume();
+  }, 4000);
 }
 function renderVoiceToggles(){
   var on = !!state.prefs.voice;
@@ -799,7 +913,7 @@ function startListening(mode){
       else interim += ev.results[i][0].transcript;
     }
     heardInterim = interim;
-    if(heardFinal || interim){ consecutiveErrors = 0; noSpeechCount = 0; }
+    if(heardFinal || interim){ consecutiveErrors = 0; noSpeechCount = 0; instantEnds = 0; }
     $("commandInput").value = (heardFinal + interim).trim();
   };
   r.onerror = function(ev){ r._error = ev.error || "erro"; };
@@ -810,14 +924,19 @@ function startListening(mode){
     if(recog === r) recog = null;
     $("commandInput").placeholder = "Fala comigo, " + name() + "… ex.: anota que…";
     var err = r._error || null;
+    if(err){ lastVoiceError = err; renderVoiceDiag(); }
     var said = suppressHeard ? "" : (heardFinal.trim() || heardInterim.trim());
     heardFinal = ""; heardInterim = ""; suppressHeard = false;
 
     if(err === "not-allowed" || err === "service-not-allowed"){
       if(convoOn){ convoOn = false; updateConvoUI(); }
-      setVoiceStatus("idle", "PRONTO",
-        "Microfone bloqueado. Libere o acesso ao microfone nas configurações do navegador, ou dite pelo microfone do teclado.");
-      toast("Microfone bloqueado — libere o acesso ou dite pelo teclado.");
+      setVoiceStatus("idle", "PRONTO", micBlockedHint());
+      showBanner(micBlockedHint());
+      return;
+    }
+    if(err === "audio-capture"){
+      if(convoOn){ convoOn = false; updateConvoUI(); }
+      setVoiceStatus("idle", "PRONTO", "Não achei um microfone disponível agora — ele pode estar ocupado por outro app. Fecha o outro app e tenta de novo, ou dite pelo teclado.");
       return;
     }
     if(said){
@@ -827,6 +946,22 @@ function startListening(mode){
       return;
     }
     if(speaking) return; /* pausado pra falar; finishSpeech religa */
+    /* escuta que fecha na hora, repetida, é bloqueio do aparelho/navegador
+       (ex.: app da tela de início no iPhone) — avisa em vez de loopar calado */
+    var heardFor = Date.now() - recogStartedAt;
+    if(convoOn && heardFor < 900 && (err === "aborted" || err === "no-speech" || !err)){
+      instantEnds++;
+      if(instantEnds >= 3){
+        instantEnds = 0;
+        lastVoiceError = "microfone bloqueado neste modo"; renderVoiceDiag();
+        stopConvo({ detail: micBlockedHint() });
+        showBanner(micBlockedHint());
+        return;
+      }
+      scheduleRestart(650);
+      return;
+    }
+    if(heardFor >= 900) instantEnds = 0;
     if(convoOn){
       if(err === "no-speech"){
         noSpeechCount++;
@@ -838,7 +973,9 @@ function startListening(mode){
       } else if(err && err !== "aborted"){
         consecutiveErrors++;
         if(consecutiveErrors >= 5){
-          stopConvo({ detail: "Tive problema pra ouvir várias vezes e pausei o modo conversa. Aperte Modo conversa pra tentar de novo, ou dite pelo teclado." });
+          stopConvo({ detail: err === "network"
+            ? "O reconhecimento de voz precisa de internet aqui e a conexão falhou. Confira o Wi-Fi/dados e aperte Modo conversa de novo, ou dite pelo teclado."
+            : "Tive problema pra ouvir várias vezes e pausei o modo conversa. Aperte Modo conversa pra tentar de novo, ou dite pelo teclado." });
           return;
         }
         setVoiceStatus("thinking", "OUVINDO…", "Não ouvi direito — tentando de novo…");
@@ -852,6 +989,7 @@ function startListening(mode){
       else if(err && err !== "aborted") toast("Não consegui ouvir agora. Tenta de novo ou digita.");
     }
   };
+  recogStartedAt = Date.now();
   try{ r.start(); }
   catch(e){
     if(recog === r) recog = null;
@@ -878,10 +1016,15 @@ function recogFailed(mode){
 function activateConvo(){
   if(!Recognition){ showUnsupported(); return false; }
   convoOn = true;
-  consecutiveErrors = 0; noSpeechCount = 0;
+  consecutiveErrors = 0; noSpeechCount = 0; instantEnds = 0;
   updateConvoUI();
+  if(isIOS && isStandalone)
+    showBanner("Aviso: no app da tela de início o iPhone costuma bloquear o microfone. Se ele não te ouvir aqui, abra o mesmo link no Safari e aperte Modo conversa lá.");
   if(speaking) setVoiceStatus("speaking", "FALANDO…", "Falando…");
-  else startListening("convo"); /* este toque é o que pede a permissão do microfone */
+  else {
+    setVoiceStatus("thinking", "OUVINDO…", "Ligando o microfone… se o iPhone perguntar, permita o acesso.");
+    startListening("convo"); /* este toque é o que pede a permissão do microfone */
+  }
   return true;
 }
 function stopConvo(opts){
@@ -904,6 +1047,27 @@ $("convoBtn").addEventListener("click", function(){
   else activateConvo();
 });
 $("convoStopBtn").addEventListener("click", function(){ stopConvo(); });
+function renderVoiceDiag(){
+  var box = $("voiceDiag"); if(!box) return;
+  var modo = isStandalone ? "app da tela de início" : "navegador";
+  box.innerHTML =
+    "<div>Microfone direto: <b>" + (Recognition ? "disponível neste navegador" : "não disponível neste navegador") + "</b></div>" +
+    "<div>Voz dele: <b>" + (("speechSynthesis" in window) ? (state.prefs.voice ? "ligada" : "desligada nos ajustes") : "não disponível neste navegador") + "</b></div>" +
+    "<div>Você está usando: <b>" + modo + (isIOS ? " (iPhone/iPad)" : "") + "</b></div>" +
+    "<div>Último problema de voz: <b>" + esc(lastVoiceError || "nenhum nesta sessão") + "</b></div>" +
+    (isIOS && isStandalone
+      ? "<div style='margin-top:6px'>Neste modo o iPhone costuma bloquear o microfone. Pra conversar por voz, abra o link do Jarvis no <b>Safari</b> e aperte Modo conversa lá. Aqui no app, dite pelo microfone do teclado.</div>"
+      : "");
+}
+$("testVoiceBtn").addEventListener("click", function(){
+  if(!state.prefs.voice) setVoice(true, false);
+  speak("Teste de voz, " + name() + ". Se você está me ouvindo, minha voz está funcionando. Aperte Modo conversa e fala comigo.");
+  toast("Falando o teste… se não ouvir nada, confira o volume e a chavinha de silencioso do iPhone.");
+});
+$("testMicBtn").addEventListener("click", function(){
+  showView("home");
+  if(!convoOn) activateConvo();
+});
 $("micBtn").addEventListener("click", function(){
   if(convoOn){ stopConvo(); return; }
   if(listening && recog){ try{ recog.stop(); }catch(e){} return; }
@@ -920,11 +1084,12 @@ function firstInteraction(ev){
   if(!state.prefs.voice || greetedThisSession) return;
   var t = ev && ev.target;
   if(t && t.closest && t.closest("#voiceToggle,#voiceToggle2")) return;
+  if(t && t.closest && t.closest("#convoBtn,#micBtn,#convoStopBtn,#testVoiceBtn,#testMicBtn")){
+    greetedThisSession = true; /* quem apertou pra falar não espera saudação */
+    return;
+  }
   greetedThisSession = true;
-  var viaConvo = !!(t && t.closest && t.closest("#convoBtn"));
-  speak(greeting() + ", " + name() + ". " + (viaConvo
-    ? "Tô aqui, pode falar."
-    : "Tô aqui. Aperte Modo conversa e fala comigo sem tocar em mais nada."));
+  speak(greeting() + ", " + name() + ". Tô aqui. Aperte Modo conversa e fala comigo sem tocar em mais nada.");
 }
 document.addEventListener("pointerdown", firstInteraction, true);
 document.addEventListener("keydown", firstInteraction, true);
@@ -1141,7 +1306,7 @@ function renderStats(){
      ["Mensagens", state.messages.length],["Memória usada", storageKB() + " KB"]]
     .map(function(p){ return '<div class="stat"><div class="n">' + p[1] + '</div><div class="l">' + p[0] + "</div></div>"; }).join("");
 }
-function renderAll(){ renderChat(); renderNotes(); renderReminders(); renderFacts(); renderDocs(); renderStats(); tickClock(); }
+function renderAll(){ renderChat(); renderNotes(); renderReminders(); renderFacts(); renderDocs(); renderStats(); renderVoiceDiag(); tickClock(); }
 
 /* ---------- ações de dados ---------- */
 function addNote(text){
@@ -1400,7 +1565,7 @@ function syncPrefsUI(){
 /* ---------- cérebro: comandos em português ---------- */
 var SITES = {
   "youtube":"https://www.youtube.com", "google":"https://www.google.com",
-  "instagram":"https://www.instagram.com", "whatsapp":"https://web.whatsapp.com",
+  "instagram":"https://www.instagram.com", "whatsapp":"https://wa.me/", "zap":"https://wa.me/",
   "github":"https://github.com", "spotify":"https://open.spotify.com",
   "gmail":"https://mail.google.com", "maps":"https://maps.google.com",
   "google maps":"https://maps.google.com", "netflix":"https://www.netflix.com",
@@ -1440,19 +1605,21 @@ function listText(items, render){
 }
 
 function helpText(){
-  return "Posso fazer isso aqui no aparelho, " + name() + ":\n" +
-    "• Modo conversa — aperta o botão uma vez e fala sem tocar em nada: ouço, respondo falando e volto a ouvir sozinho\n" +
-    "• “Anota que…” — guardo uma nota\n" +
-    "• “Me lembra de… amanhã às 9h” — crio lembrete com aviso\n" +
-    "• “Guarda que…” — memorizo um fato seu\n" +
-    "• “Minhas notas / meus lembretes / o que você sabe de mim”\n" +
-    "• “Apaga a nota 2” · “Edita a nota 1 para…”\n" +
-    "• “Cria um texto chamado…” ou “cria uma página chamada…”\n" +
-    "• “Abre o YouTube” (ou qualquer site)\n" +
-    "• “Quanto é 15% de 200” · “calcula 3 × 47”\n" +
-    "• “Cronômetro” · “temporizador de 5 minutos”\n" +
-    "• “Que horas são” · “que dia é hoje”\n" +
-    "• “Desliga a voz” / “liga a voz”";
+  return "Tudo que eu faço, " + name() + ":\n" +
+    "VOZ — aperta Modo conversa uma vez, permite o microfone e fala sem tocar em mais nada: ouço, respondo falando e volto a ouvir sozinho. Pra parar, diga “desliga o modo conversa”.\n" +
+    "NO APARELHO — “anota que…” · “me lembra de… amanhã às 9h” · “guarda que…” · “minhas notas” · “o que você sabe de mim” · “apaga a nota 2” · “cria um texto chamado…” · “quanto é 15% de 200” · “cronômetro” · “temporizador de 5 minutos” · “que horas são”.\n" +
+    "CONECTAR NO TELEFONE — eu preparo e você confirma com um toque: “manda WhatsApp para 62 99999-9999 dizendo oi” · “liga para…” · “manda SMS para… dizendo…” · “como chego em…” (abre a rota no mapa) · “toca… no Spotify” · “cria evento amanhã às 15h reunião” (calendário) · “abre o Instagram”.\n" +
+    "O LIMITE — não leio suas conversas do WhatsApp/Instagram, não entro nos outros apps nem controlo o celular sozinho, e não ouço com o app fechado. Minha memória fica só neste aparelho; backup na aba Memória.";
+}
+
+function downloadICS(title, due){
+  function stamp(d){ return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
+  var end = new Date(due.getTime() + 3600000);
+  var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jarvis pessoal//PT-BR","BEGIN:VEVENT",
+    "UID:" + uid() + "@jarvis.local","DTSTAMP:" + stamp(new Date()),
+    "DTSTART:" + stamp(due),"DTEND:" + stamp(end),
+    "SUMMARY:" + String(title).replace(/[,;]/g, " "),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  download(slugify(title) + ".ics", ics, "text/calendar;charset=utf-8");
 }
 
 function localBrain(raw){
@@ -1484,7 +1651,7 @@ function localBrain(raw){
     return { text: "Sou o Jarvis, seu assistente pessoal. Rodo direto neste aparelho: minha memória são suas notas, lembretes, fatos e textos — tudo guardado localmente, sem nuvem. Não sou uma IA gigante; sou um cérebro local de comandos que aprende o que você manda guardar." };
   if(/quem te (criou|fez)|de onde voce veio/.test(n))
     return { text: "Fui montado pra você, " + name() + ", pra morar no seu celular e usar só a memória dele. Se um dia quiser, dá pra ligar um cérebro maior (OpenJarvis) nos ajustes — por enquanto, sou 100% local." };
-  if(/^(ajuda|comandos|o que voce (faz|sabe fazer|consegue fazer)|menu)$/.test(n) || /o que voce consegue/.test(n))
+  if(/^(ajuda|comandos|menu)$/.test(n) || /o que voce (faz|sabe fazer|consegue)/.test(n))
     return { text: helpText(), speak: "Te mostrei a lista de comandos na tela, " + name() + "." };
   if(/conta uma piada|me faz rir/.test(n)){
     var jokes = [
@@ -1494,6 +1661,25 @@ function localBrain(raw){
     ];
     return { text: jokes[Math.floor(Math.random()*jokes.length)] };
   }
+
+  if(/voce nao (me )?(ouve|escuta|responde)|nao (esta|ta) (me )?(ouvindo|escutando|respondendo)|por que voce nao/.test(n))
+    return { text: "Vamos resolver, " + name() + ". O jeito certo: aperta Modo conversa uma vez, permite o microfone se o iPhone perguntar, fala e para de falar no fim da frase — aí eu respondo falando e volto a ouvir sozinho.\n" +
+      "Se mesmo assim eu não ouvir: no app da tela de início o iPhone costuma bloquear o microfone. Abre meu link no Safari e aperta Modo conversa lá. Ou toca no campo de texto e dita pelo microfone do teclado — respondo falando do mesmo jeito.\n" +
+      "Na aba Memória tem o Diagnóstico da voz, que mostra onde está o problema.",
+      speak: "Aperta Modo conversa uma vez, permite o microfone, fala e para no fim da frase. Se eu não ouvir no app da tela de início, abre meu link no Safari." };
+  if(/como (voce |isso )?funciona|como (eu )?(te )?uso|como falo com voce/.test(n))
+    return { text: "Funciono assim, " + name() + ": moro neste aparelho e minha memória — conversas, notas, lembretes, fatos e textos — fica só no seu celular, sem nuvem.\n" +
+      "Pra conversar por voz, aperta Modo conversa uma vez e fala sem tocar em mais nada: ouço, respondo falando e volto a ouvir sozinho. Também aceito texto e ditado pelo teclado.\n" +
+      "Diga “ajuda” pra ver tudo que eu faço, incluindo conectar no telefone.",
+      speak: "Moro neste aparelho, com memória só aqui. Aperta Modo conversa uma vez e fala sem tocar em mais nada." };
+  if(/(conectar|conecta|conexao|outros apps|outros aplicativos|no meu (telefone|celular)|com o (telefone|celular))/.test(n))
+    return { text: "Consigo conectar com o telefone do jeito que um app de navegador permite, " + name() + ": eu preparo a ação e você confirma com um toque.\n" +
+      "• “Manda WhatsApp para 62 99999-9999 dizendo oi” — abre a conversa com a mensagem pronta\n" +
+      "• “Liga para…” · “Manda SMS para… dizendo…” · “Manda e-mail para… dizendo…”\n" +
+      "• “Como chego em…” — rota no mapa · “Toca… no Spotify” · “Abre o Instagram”\n" +
+      "• “Cria evento amanhã às 15h reunião” — evento pra adicionar no calendário\n" +
+      "O que não dá: ler suas conversas do WhatsApp/Instagram, entrar nos outros apps, controlar o celular sozinho ou acessar seus contatos e fotos. Por isso peço o número quando você manda ligar ou mandar mensagem.",
+      speak: "Consigo preparar WhatsApp, ligação, SMS, e-mail, mapa, Spotify e calendário — você confirma com um toque. Mostrei os exemplos na tela." };
 
   /* modo conversa */
   if(/(desliga|encerra|para|pausa|sai d[eo]).*modo conversa|para de ouvir|pode parar de ouvir/.test(n)){
@@ -1638,6 +1824,81 @@ function localBrain(raw){
     return { text: "Seus textos:\n" + listText(state.docs, function(d){ return d.title + (d.type==="html" ? " (página)" : ""); }) };
   }
 
+  /* conectar no telefone: ele prepara a ação, o Mateus confirma com um toque */
+  function phoneDigits(raw){
+    var d = String(raw).replace(/\D/g, "");
+    if(d.length === 10 || d.length === 11) d = "55" + d;
+    return d;
+  }
+  if((m = text.match(/(?:manda|envia|chama)(?: um| uma)? (?:mensagem )?(?:no |pelo )?whatsapp para ([\d\s()+.-]+)\s*(?:dizendo|falando|:|,)?\s*(.*)$/i))){
+    var wnum = phoneDigits(m[1]);
+    if(wnum.length < 12) return { text: "Me passa o número com DDD, " + name() + ", assim: “manda WhatsApp para 62 99999-9999 dizendo oi”. Não tenho acesso aos seus contatos, por isso preciso do número." };
+    var wmsg = (m[2] || "").trim();
+    return { text: "Pronto, " + name() + ": toque no botão e o WhatsApp abre na conversa" +
+        (wmsg ? " com a mensagem já escrita — é só apertar enviar lá." : "."),
+      link: { label: "Abrir WhatsApp", url: "https://wa.me/" + wnum + (wmsg ? "?text=" + encodeURIComponent(wmsg) : "") } };
+  }
+  if((m = text.match(/^(?:jarvis[, ]*)?(?:liga|ligar|telefona|telefonar) para ([\d\s()+.-]+)/i))){
+    var lnum = phoneDigits(m[1]);
+    if(lnum.length < 12) return { text: "Me passa o número com DDD pra eu preparar a ligação, " + name() + ": “liga para 62 99999-9999”." };
+    return { text: "Toque no botão pra ligar, " + name() + ".", link: { label: "Ligar agora", url: "tel:+" + lnum } };
+  }
+  if((m = text.match(/(?:manda|envia)(?: um| uma)? (?:sms|mensagem de texto) para ([\d\s()+.-]+)\s*(?:dizendo|falando|:|,)?\s*(.*)$/i))){
+    var snum = phoneDigits(m[1]), smsg = (m[2] || "").trim();
+    if(snum.length < 12) return { text: "Me passa o número com DDD, " + name() + ": “manda SMS para 62 99999-9999 dizendo oi”." };
+    return { text: "Toque no botão e o SMS abre pronto pra enviar, " + name() + ".",
+      link: { label: "Abrir SMS", url: "sms:+" + snum + (smsg ? (isIOS ? "&body=" : "?body=") + encodeURIComponent(smsg) : "") } };
+  }
+  if((m = text.match(/(?:manda|envia)(?: um| uma)? e-?mail para (\S+@\S+?)(?: dizendo| falando|:|,)?\s*(.*)$/i))){
+    var addr = m[1].replace(/[.,;]+$/, ""), emsg = (m[2] || "").trim();
+    return { text: "Toque no botão e o e-mail abre pronto pra enviar, " + name() + ".",
+      link: { label: "Abrir e-mail", url: "mailto:" + addr + (emsg ? "?body=" + encodeURIComponent(emsg) : "") } };
+  }
+  if((m = text.match(/(?:como chego (?:em|no|na|ao)|me leva (?:para|pra|ao|a)|rota (?:para|pra|ate|até)|navega (?:para|pra)|onde fica)\s+(.+)/i))){
+    var dest2 = m[1].trim().replace(/[.!?]+$/, "");
+    var mapUrl = isIOS ? "https://maps.apple.com/?daddr=" + encodeURIComponent(dest2)
+                       : "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest2);
+    return { text: "Rota pra “" + dest2 + "” preparada, " + name() + ". Toque no botão pra abrir no mapa.",
+      link: { label: "Abrir rota no mapa", url: mapUrl } };
+  }
+  if((m = text.match(/(?:procura|pesquisa|busca)\s+(.+?)\s+no youtube/i))){
+    return { text: "Procurando “" + m[1].trim() + "” no YouTube, " + name() + ".",
+      link: { label: "Ver no YouTube", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(m[1].trim()) } };
+  }
+  if(/spotify/.test(n) || /^toca\b/.test(n)){
+    if((m = text.match(/(?:toca|coloca|poe|põe)\s+(.+?)(?:\s+no spotify)?$/i))){
+      var song = m[1].trim().replace(/[.!?]+$/, "");
+      return { text: "Toque no botão e o Spotify abre procurando “" + song + "”, " + name() + ".",
+        link: { label: "Ouvir no Spotify", url: "https://open.spotify.com/search/" + encodeURIComponent(song) } };
+    }
+  }
+  if((m = text.match(/(?:cria|criar|agenda|agendar|marca|marcar)(?: um| uma)? (?:evento|compromisso)(?: no calendario| no calendário)?\s*(.+)/i))){
+    var ev = parseWhen(m[1].trim());
+    if(!ev.due) return { text: "Me diz quando, " + name() + ", assim: “cria evento amanhã às 15h reunião na igreja”." };
+    var evTitle = ev.clean || "Compromisso";
+    downloadICS(evTitle, ev.due);
+    return { text: "Evento “" + evTitle + "” criado pra " + fmtDate(ev.due.toISOString()) +
+      ". Baixei o arquivo do evento — abre ele e confirma pra adicionar no seu calendário." };
+  }
+  if((m = text.match(/(?:compartilha|compartilhar)\s+(.+)/is))){
+    var shareText = m[1].trim();
+    if(navigator.share){
+      navigator.share({ text: shareText }).catch(function(){});
+      return { text: "Abrindo o compartilhamento, " + name() + "." };
+    }
+    if(navigator.clipboard) navigator.clipboard.writeText(shareText).catch(function(){});
+    return { text: "Copiei pra você colar onde quiser: “" + shareText + "”" };
+  }
+  if((m = text.match(/(?:copia|copiar)\s+(.+)/is))){
+    var copyText = m[1].trim();
+    if(navigator.clipboard) navigator.clipboard.writeText(copyText).catch(function(){});
+    return { text: "Copiado, " + name() + ": “" + copyText + "”" };
+  }
+  if((m = text.match(/(?:pesquisa|procura|busca)\s+(.+?)(?:\s+no google)?$/i)) && !/nota|lembrete|fato/.test(n)){
+    return { text: "Pesquisando “" + m[1].trim() + "” pra você, " + name() + ".",
+      link: { label: "Ver resultados", url: "https://www.google.com/search?q=" + encodeURIComponent(m[1].trim()) } };
+  }
+
   /* abrir site */
   if((m = text.match(/^(?:jarvis[, ]*)?(?:abre|abrir|vai para|vai pro|vai pra|entra no|entra na)\s+(?:o\s+|a\s+)?(.+)/i))){
     var dest = m[1].trim().replace(/[.!]+$/,"");
@@ -1771,6 +2032,7 @@ var CHIPS = [
   { label: "Minhas notas", run: "Minhas notas" },
   { label: "O que você sabe de mim?", run: "O que você sabe de mim?" },
   { label: "Temporizador de 5 minutos", run: "Temporizador de 5 minutos" },
+  { label: "O que você faz?", run: "O que você faz?" },
   { label: "Ajuda", run: "Ajuda" }
 ];
 $("chips").innerHTML = CHIPS.map(function(c,i){
@@ -1781,6 +2043,29 @@ $("chips").addEventListener("click", function(ev){
   var c = CHIPS[parseInt(b.getAttribute("data-chip"),10)];
   if(c.run) handleUserText(c.run);
   else { $("commandInput").value = c.fill; $("commandInput").focus(); }
+});
+
+var CONN_TEMPLATES = {
+  whatsapp: { fill: "Manda WhatsApp para ", hint: "Completa com o número e a mensagem: 62 99999-9999 dizendo oi" },
+  ligar:    { fill: "Liga para ", hint: "Completa com o número com DDD." },
+  maps:     { fill: "Como chego em ", hint: "Completa com o lugar." },
+  spotify:  { fill: "Toca  no Spotify", cursor: 5, hint: "Escreve a música ou o artista no meio." },
+  evento:   { fill: "Cria evento amanhã às 15h ", hint: "Completa com o nome do compromisso." },
+  email:    { fill: "Manda e-mail para ", hint: "Completa com o endereço e a mensagem: nome@email.com dizendo oi" }
+};
+document.querySelectorAll("[data-conn]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var t = CONN_TEMPLATES[b.getAttribute("data-conn")]; if(!t) return;
+    var input = $("commandInput");
+    input.value = t.fill;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(function(){
+      input.focus();
+      var pos = t.cursor != null ? t.cursor : input.value.length;
+      try{ input.setSelectionRange(pos, pos); }catch(e){}
+    }, 350);
+    toast(t.hint);
+  });
 });
 
 /* ---------- início ---------- */
@@ -1794,13 +2079,23 @@ if(!state.prefs.voiceFixV2){
 syncPrefsUI();
 renderAll();
 updateConvoUI();
-if(!state.messages.length){
+var hadMessages = state.messages.length > 0;
+if(!hadMessages){
   /* sem falar ainda: o navegador só libera a voz depois do primeiro toque,
      e é aí que a saudação é falada (ver firstInteraction) */
   jarvisSay(greeting() + ", " + name() + ". Sou o Jarvis — moro neste aparelho e minha memória fica só aqui, sem nuvem e sem preocupação.\n" +
     "Aperte o botão Modo conversa uma vez e fale sem tocar em mais nada: eu ouço, respondo falando e volto a ouvir sozinho. Ou digita: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”.\n" +
-    "Diga “ajuda” pra ver tudo que eu faço.",
+    "Diga “ajuda” pra ver tudo que eu faço — incluindo conectar no telefone: WhatsApp, ligação, mapa, Spotify e calendário.",
     { speak: "" });
+}
+if(!state.prefs.guideV3){
+  state.prefs.guideV3 = true; save();
+  if(hadMessages){
+    jarvisSay("Atualizei minha voz, " + name() + ". Agora, ao apertar Modo conversa, eu começo a ouvir na hora — sem saudação na frente — e se o iPhone bloquear o microfone, eu te aviso em vez de ficar calado.\n" +
+      "Como funciona: aperta Modo conversa uma vez, permite o microfone, fala e para no fim da frase. Eu respondo falando e volto a ouvir sozinho. Se não ouvir no app da tela de início, abre meu link no Safari — lá o microfone funciona.\n" +
+      "E dá pra conectar no telefone: “manda WhatsApp para 62 99999-9999 dizendo oi”, “liga para…”, “como chego em…”, “toca… no Spotify”, “cria evento amanhã às 15h…”. Eu preparo e você confirma com um toque. O guia completo está logo abaixo da conversa, e o Diagnóstico da voz fica na aba Memória.",
+      { speak: "" });
+  }
 }
 setVoiceStatus("idle", "PRONTO", idleDetail());
 checkReminders();
@@ -1810,8 +2105,10 @@ checkReminders();
 try{
   /* só registra quando o Jarvis está aberto como app/página própria,
      não embutido em outra tela (onde o navegador bloqueia) */
-  if(window.self === window.top && window.origin && window.origin !== "null" && "serviceWorker" in navigator){
-    navigator.serviceWorker.register("data:application/javascript;base64,Y29uc3QgQ0FDSEU9J2phcnZpcy12MSc7CmNvbnN0IEFTU0VUUz1bJ2ljb24tMTkyLnBuZycsJ2ljb24tNTEyLnBuZycsJ2FwcGxlLXRvdWNoLWljb24ucG5nJywnbWFuaWZlc3QuanNvbiddOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLGU9PntlLndhaXRVbnRpbChjYWNoZXMub3BlbihDQUNIRSkudGhlbihjPT5jLmFkZEFsbChBU1NFVFMpKS50aGVuKCgpPT5zZWxmLnNraXBXYWl0aW5nKCkpKX0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJyxlPT57ZS53YWl0VW50aWwoc2VsZi5jbGllbnRzLmNsYWltKCkpfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLGU9PntlLnJlc3BvbmRXaXRoKGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4ocj0+cnx8ZmV0Y2goZS5yZXF1ZXN0KSkpfSk7Cg==").catch(function(){});
+  if(window.self === window.top && window.isSecureContext && location.protocol === "https:"){
+    var sw = null;
+    try{ sw = navigator.serviceWorker; }catch(e){}
+    if(sw) sw.register("data:application/javascript;base64,Y29uc3QgQ0FDSEU9J2phcnZpcy12MSc7CmNvbnN0IEFTU0VUUz1bJ2ljb24tMTkyLnBuZycsJ2ljb24tNTEyLnBuZycsJ2FwcGxlLXRvdWNoLWljb24ucG5nJywnbWFuaWZlc3QuanNvbiddOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2luc3RhbGwnLGU9PntlLndhaXRVbnRpbChjYWNoZXMub3BlbihDQUNIRSkudGhlbihjPT5jLmFkZEFsbChBU1NFVFMpKS50aGVuKCgpPT5zZWxmLnNraXBXYWl0aW5nKCkpKX0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJyxlPT57ZS53YWl0VW50aWwoc2VsZi5jbGllbnRzLmNsYWltKCkpfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLGU9PntlLnJlc3BvbmRXaXRoKGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpLnRoZW4ocj0+cnx8ZmV0Y2goZS5yZXF1ZXN0KSkpfSk7Cg==").catch(function(){});
   }
 }catch(e){}
 })();
