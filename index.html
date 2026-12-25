@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#02070d">
-<meta name="description" content="Jarvis pessoal do Mateus. Conversa por voz e texto, com memória guardada só neste aparelho.">
+<meta name="description" content="Jarvis pessoal do Mateus. Conversa por voz e texto com cérebro de IA, comandos locais e memória guardada neste aparelho.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -292,7 +292,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
 
   <div class="statusbar">
     <span class="dot" aria-hidden="true"></span>
-    <span class="sys">SISTEMA LOCAL · MEMÓRIA NO APARELHO</span>
+    <span class="sys" id="brainStatus">CÉREBRO DE IA LIGADO · MEMÓRIA NO APARELHO</span>
     <span class="clock" id="clock">--:--</span>
     <button class="iconbtn" id="voiceToggle" aria-pressed="true" aria-label="Ligar ou desligar a voz do Jarvis">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
@@ -341,7 +341,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
 
           <form class="command" id="commandForm">
             <input id="commandInput" type="text" autocomplete="off" autocapitalize="sentences"
-              placeholder="Fala comigo, Mateus… ex.: anota que…" aria-label="Comando para o Jarvis">
+              placeholder="Fala comigo, Mateus… pergunta qualquer coisa ou manda um comando" aria-label="Comando para o Jarvis">
             <button type="button" class="micbtn" id="micBtn" aria-label="Falar com o Jarvis pelo microfone">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>
             </button>
@@ -349,7 +349,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4.5 16-3.8-6.2z"/><path d="M11.7 13.8 20 4"/></svg>
             </button>
           </form>
-          <p class="hint" id="micHint">Ou toque no microfone pra falar uma vez só, ou digite. Experimente <b>“me lembra de…”</b>, <b>“quanto é 15% de 200”</b>, <b>“temporizador de 5 minutos”</b>.</p>
+          <p class="hint" id="micHint">Ou toque no microfone pra falar uma vez só, ou digite. Pergunta <b>qualquer coisa</b> que o cérebro de IA responde falando — ou manda um comando: <b>“anota que…”</b>, <b>“me lembra de…”</b>, <b>“quanto é 15% de 200”</b>.</p>
 
           <div class="quick">
             <button type="button" data-quick="note">
@@ -378,14 +378,14 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
 
       <div class="panel">
         <h2>CONVERSA</h2>
-        <p class="sub">Tudo que você fala aqui fica guardado só neste aparelho.</p>
+        <p class="sub">Comandos e memória ficam neste aparelho. Perguntas livres vão pro cérebro de IA e a resposta volta falando.</p>
         <div class="chat" id="chat" aria-live="polite"></div>
       </div>
     </div>
 
     <div class="panel" style="margin-top:18px" id="guidePanel">
       <h2>O QUE O JARVIS FAZ</h2>
-      <p class="sub">Ele mora neste aparelho: a memória dele é a memória do seu celular, sem nuvem. Aqui está tudo que ele faz — e o que ele não faz, sem enrolação.</p>
+      <p class="sub">Ele mora neste aparelho e agora tem um cérebro de IA ligado: conversa e responde qualquer pergunta, além dos comandos locais. Aqui está tudo que ele faz — e o que ele não faz, sem enrolação.</p>
       <div class="guide-cols">
         <div>
           <h3>COMO A VOZ FUNCIONA</h3>
@@ -397,13 +397,14 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
           </ol>
           <div class="warnbox"><b>Se ele não te ouvir:</b> no app da tela de início o iPhone costuma bloquear o microfone. Abra o mesmo link no <b>Safari</b> e aperte Modo conversa lá — ou toque no campo de texto e dite pelo <b>microfone do teclado</b>, que ele responde falando do mesmo jeito. Ele não ouve com o app fechado ou a tela apagada, e não acorda sozinho quando você chama “Jarvis”: precisa apertar o botão uma vez.</div>
           <div class="warnbox"><b>Se você não ouvir ele:</b> toque no botão verde <b>Testar voz</b> na tela inicial. Dentro de uma tela embutida (dentro de outro app) o som pode ser bloqueado — o caminho garantido é abrir o link do Jarvis no <b>Safari</b>. Confira também o volume e a chavinha de silencioso do iPhone.</div>
-          <h3 style="margin-top:16px">SOZINHO, AQUI NO APARELHO</h3>
+          <h3 style="margin-top:16px">COMANDOS NO APARELHO + CONVERSA</h3>
           <ul>
             <li><b>Anota</b> — “anota que…” · <b>Lembra</b> — “me lembra de… amanhã às 9h”</li>
             <li><b>Memoriza fatos</b> — “guarda que…” · “o que você sabe de mim?”</li>
             <li><b>Calcula</b> — “quanto é 15% de 200” · <b>Cronômetro e temporizador</b></li>
             <li><b>Cria e edita textos e páginas</b>, com prévia e download do arquivo</li>
             <li><b>Backup</b> da memória inteira na aba Memória — exportar, importar, apagar</li>
+            <li><b>Conversa de verdade</b> — pergunta qualquer coisa (“me explica…”, “me dá uma ideia de…”) que o cérebro de IA na nuvem responde falando (com ele desligado, só comandos locais)</li>
           </ul>
         </div>
         <div>
@@ -424,6 +425,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
             <button type="button" data-conn="evento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendário</button>
             <button type="button" data-conn="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>E-mail</button>
           </div>
+          <div class="warnbox"><b>O cérebro de IA:</b> com ele ligado, o texto das perguntas livres vai pra uma IA na nuvem — gratuita e sem cadastro por padrão. Comandos locais (anotar, lembrar, calculadora, WhatsApp…) e sua memória guardada continuam só no aparelho. Dá pra desligar o cérebro na aba Memória e voltar a só comandos locais.</div>
           <div class="warnbox"><b>O limite, pra você não esperar milagre:</b> ele não lê suas conversas do WhatsApp ou do Instagram, não entra nos outros apps nem controla o celular sozinho, e não acessa seus contatos ou fotos — por isso pede o número quando você manda ligar ou mandar mensagem. Quem confirma cada ação é você, com um toque.</div>
         </div>
       </div>
@@ -490,13 +492,13 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
   <section class="view" id="view-memory" aria-label="Memória e ajustes">
     <div class="panel">
       <h2>MEMÓRIA E AJUSTES</h2>
-      <p class="sub">O cérebro do Jarvis mora aqui: neste aparelho, e só nele.</p>
+      <p class="sub">Memória e comandos moram neste aparelho. Perguntas livres vão pro cérebro de IA quando ele está ligado.</p>
 
       <div class="stats" id="stats"></div>
 
       <div class="notice">
-        <p><b>Como funciona, sem enrolação:</b> conversas, notas, lembretes, fatos e textos ficam na memória local deste celular (neste navegador/app). Nada é enviado para servidor nenhum.</p>
-        <p>Ele é um assistente local de comandos — anota, lembra, calcula, cria textos, abre sites e conversa com o que você ensinou a ele. Não é uma IA gigante de nuvem, então não inventa respostas: quando não sabe, ele diz.</p>
+        <p><b>Como funciona, sem enrolação:</b> conversas, notas, lembretes, fatos e textos ficam na memória local deste celular (neste navegador/app).</p>
+        <p>Com o <b>cérebro de IA ligado</b>, só o texto das perguntas que não são comandos locais vai pra IA na nuvem (junto das últimas mensagens, pra resposta fazer sentido; os fatos guardados só vão se você ligar a opção aqui embaixo). Comandos locais e a memória guardada continuam no aparelho. Desligou o cérebro aqui embaixo, nada sai do celular.</p>
         <p>Se você apagar os dados do navegador ou trocar de celular, a memória vai junto — por isso existe o <b>exportar</b> aqui embaixo: baixe o arquivo de backup e guarde onde quiser.</p>
       </div>
 
@@ -512,10 +514,26 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
         <button class="btn" type="button" id="notifyBtn">Ativar</button>
       </div>
 
-      <label class="flabel" for="brainUrl">Cérebro externo — OpenJarvis (opcional, desligado)</label>
-      <input class="field" id="brainUrl" type="url" inputmode="url" placeholder="Ex.: http://192.168.0.10:8000/chat" aria-label="Endereço do cérebro externo">
-      <p class="hint">Deixe vazio para o Jarvis pensar só no aparelho. Se um dia você ligar um OpenJarvis no seu computador e colar o endereço aqui, só as perguntas que o cérebro local não entende são mandadas para lá.</p>
-      <div class="btnrow"><button class="btn" type="button" id="brainSaveBtn">Salvar endereço</button></div>
+      <h2 style="margin-top:26px">CÉREBRO DE IA</h2>
+      <div class="switchrow">
+        <div class="body"><div class="t">Cérebro de IA</div><div class="d" id="brainState">Ligado — ele conversa e responde qualquer pergunta. Comandos locais continuam no aparelho.</div></div>
+        <button class="toggle" id="brainToggle" aria-pressed="true" aria-label="Ligar ou desligar o cérebro de IA"></button>
+      </div>
+      <div class="switchrow">
+        <div class="body"><div class="t">Usar fatos guardados nas respostas</div><div class="d">Desligado por padrão: os fatos que você mandou guardar ficam só no aparelho. Ligando, eles vão junto com a pergunta pra IA te conhecer melhor.</div></div>
+        <button class="toggle" id="brainFactsToggle" aria-pressed="false" aria-label="Usar fatos guardados nas respostas da IA"></button>
+      </div>
+      <p class="hint">Por padrão ele usa um cérebro gratuito na nuvem, sem chave e sem cadastro — pode demorar alguns segundos e tem limite de uso. Se você colar sua própria chave de API compatível com OpenAI aqui embaixo, ele passa a usar a sua chave (guardada só neste aparelho, fora do backup exportado).</p>
+      <label class="flabel" for="apiKey">Sua chave de API (opcional)</label>
+      <input class="field" id="apiKey" type="password" autocomplete="off" placeholder="sk-… (deixe vazio pra usar o cérebro gratuito)" aria-label="Sua chave de API">
+      <label class="flabel" for="apiModel">Modelo (com a sua chave)</label>
+      <input class="field" id="apiModel" type="text" autocomplete="off" placeholder="gpt-4o-mini" aria-label="Modelo de IA">
+      <label class="flabel" for="apiBase">Endereço da API (compatível com OpenAI)</label>
+      <input class="field" id="apiBase" type="url" inputmode="url" autocomplete="off" placeholder="https://api.openai.com/v1" aria-label="Endereço da API">
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="brainSaveBtn">Salvar cérebro</button>
+        <button class="btn" type="button" id="brainTestBtn">Testar o cérebro</button>
+      </div>
 
       <h2 style="margin-top:26px">DIAGNÓSTICO DA VOZ</h2>
       <p class="sub">Se ele não te ouvir ou não responder falando, é aqui que aparece o motivo.</p>
@@ -597,10 +615,10 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
 (function(){
 "use strict";
 /* ============================================================
-   JARVIS PESSOAL — cérebro 100% local.
-   Memória: localStorage deste aparelho. Nada sai daqui, a menos
-   que o Mateus configure um cérebro externo (OpenJarvis) nos
-   ajustes — aí só as perguntas não entendidas vão pra lá.
+   JARVIS PESSOAL — comandos e memória locais + cérebro de IA.
+   Memória: localStorage deste aparelho. Comandos conhecidos
+   executam aqui; perguntas livres vão pra IA (gratuita por
+   padrão, ou a chave do Mateus) se o cérebro estiver ligado.
    ============================================================ */
 var STORE_KEY = "jarvis-mateus-v1";
 
@@ -610,7 +628,7 @@ function nowISO(){ return new Date().toISOString(); }
 function defaultState(){
   return {
     version: 1,
-    prefs: { name: "Mateus", voice: true, brainUrl: "" },
+    prefs: { name: "Mateus", voice: true, brainOn: true, brainFacts: false, apiKey: "", apiBase: "https://api.openai.com/v1", apiModel: "gpt-4o-mini" },
     notes: [], reminders: [], facts: [], docs: [], messages: []
   };
 }
@@ -1173,6 +1191,7 @@ function activateConvo(){
 function stopConvo(opts){
   opts = opts || {};
   convoOn = false; pendingConvoStart = false;
+  aiSeq++; /* resposta de IA que chegar depois não fala por cima */
   clearTimeout(restartTimer);
   if(recog){
     suppressHeard = true;
@@ -1634,12 +1653,49 @@ $("prefName").addEventListener("change", function(){
   var v = $("prefName").value.trim();
   if(v){ state.prefs.name = v; save(); tickClock(); renderChat(); toast("Pronto, " + v + "."); }
 });
+function renderBrainUI(){
+  var on = state.prefs.brainOn !== false;
+  var hasKey = !!(state.prefs.apiKey || "").trim();
+  $("brainToggle").setAttribute("aria-pressed", String(on));
+  $("brainState").textContent = !on
+    ? "Desligado — só comandos locais, nada sai do aparelho."
+    : hasKey ? "Ligado com a sua chave de API — ele conversa e responde qualquer pergunta."
+             : "Ligado no cérebro gratuito — ele conversa e responde qualquer pergunta, sem chave nem cadastro.";
+  var ft = $("brainFactsToggle");
+  if(ft) ft.setAttribute("aria-pressed", String(!!state.prefs.brainFacts));
+  var bs = $("brainStatus");
+  if(bs) bs.textContent = on ? "CÉREBRO DE IA LIGADO · MEMÓRIA NO APARELHO" : "SÓ COMANDOS LOCAIS · MEMÓRIA NO APARELHO";
+}
+$("brainToggle").addEventListener("click", function(){
+  state.prefs.brainOn = state.prefs.brainOn === false ? true : false;
+  save(); renderBrainUI();
+  toast(state.prefs.brainOn ? "Cérebro de IA ligado. Pergunta qualquer coisa." : "Cérebro desligado. Só comandos locais agora.");
+});
+$("brainFactsToggle").addEventListener("click", function(){
+  state.prefs.brainFacts = !state.prefs.brainFacts;
+  save(); renderBrainUI();
+  toast(state.prefs.brainFacts ? "Fatos guardados vão junto com as perguntas pra IA." : "Fatos guardados ficam só no aparelho.");
+});
 $("brainSaveBtn").addEventListener("click", function(){
-  state.prefs.brainUrl = $("brainUrl").value.trim(); save();
-  toast(state.prefs.brainUrl ? "Cérebro externo salvo. Só uso quando não entendo um comando." : "Cérebro externo desligado. Tudo fica no aparelho.");
+  state.prefs.apiKey = $("apiKey").value.trim();
+  state.prefs.apiModel = $("apiModel").value.trim() || "gpt-4o-mini";
+  state.prefs.apiBase = $("apiBase").value.trim() || "https://api.openai.com/v1";
+  if(state.prefs.apiKey) state.prefs.brainOn = true;
+  save(); renderBrainUI();
+  toast(state.prefs.apiKey ? "Chave salva só neste aparelho. O Jarvis usa ela agora." : "Sem chave: usando o cérebro gratuito.");
+});
+$("brainTestBtn").addEventListener("click", function(){
+  if(state.prefs.brainOn === false){ toast("O cérebro está desligado — liga ele no botão acima primeiro."); return; }
+  setVoiceStatus("thinking", "PENSANDO…", "Pensando… testando o cérebro de IA.");
+  askAI("Diga só: cérebro ligado, " + name() + ".", true).then(function(r){
+    if(r.ok) jarvisSay(r.text);
+    else jarvisSay(r.error);
+  });
 });
 $("exportBtn").addEventListener("click", function(){
-  var payload = { app: "Jarvis pessoal", exportedAt: nowISO(), data: state };
+  var dataCopy = JSON.parse(JSON.stringify(state));
+  if(dataCopy.prefs) delete dataCopy.prefs.apiKey; /* chave nunca sai no backup */
+  var payload = { app: "Jarvis pessoal", exportedAt: nowISO(), data: dataCopy };
   download("jarvis-memoria.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
   toast("Backup baixado. Guarde esse arquivo onde quiser.");
 });
@@ -1680,7 +1736,9 @@ $("importFile").addEventListener("change", function(ev){
       askConfirm("Importar essa memória? Ela substitui a memória atual deste aparelho.", function(){
         var d = defaultState();
         state = Object.assign(d, data);
+        var keepKey = state.prefs.apiKey || "";
         state.prefs = Object.assign(d.prefs, data.prefs || {});
+        if(!state.prefs.apiKey) state.prefs.apiKey = keepKey;
         ["notes","reminders","facts","docs","messages"].forEach(function(k){
           if(!Array.isArray(state[k])) state[k] = [];
         });
@@ -1715,8 +1773,11 @@ $("downloadAppBtn").addEventListener("click", function(){
 });
 function syncPrefsUI(){
   $("prefName").value = name();
-  $("brainUrl").value = state.prefs.brainUrl || "";
+  $("apiKey").value = state.prefs.apiKey || "";
+  $("apiModel").value = state.prefs.apiModel || "gpt-4o-mini";
+  $("apiBase").value = state.prefs.apiBase || "https://api.openai.com/v1";
   renderVoiceToggles();
+  renderBrainUI();
 }
 
 /* ---------- cérebro: comandos em português ---------- */
@@ -1764,6 +1825,7 @@ function listText(items, render){
 function helpText(){
   return "Tudo que eu faço, " + name() + ":\n" +
     "VOZ — aperta Modo conversa uma vez, permite o microfone e fala sem tocar em mais nada: ouço, respondo falando e volto a ouvir sozinho. Pra parar, diga “desliga o modo conversa”.\n" +
+    "CÉREBRO DE IA — pergunta qualquer coisa (“me explica…”, “me dá uma ideia de…”, “o que você acha de…”) que eu respondo falando. Comandos locais executam no aparelho; perguntas livres vão pra IA na nuvem (dá pra desligar na aba Memória).\n" +
     "NO APARELHO — “anota que…” · “me lembra de… amanhã às 9h” · “guarda que…” · “minhas notas” · “o que você sabe de mim” · “apaga a nota 2” · “cria um texto chamado…” · “quanto é 15% de 200” · “cronômetro” · “temporizador de 5 minutos” · “que horas são”.\n" +
     "CONECTAR NO TELEFONE — eu preparo e você confirma com um toque: “manda WhatsApp para 62 99999-9999 dizendo oi” · “liga para…” · “manda SMS para… dizendo…” · “como chego em…” (abre a rota no mapa) · “toca… no Spotify” · “cria evento amanhã às 15h reunião” (calendário) · “abre o Instagram”.\n" +
     "O LIMITE — não leio suas conversas do WhatsApp/Instagram, não entro nos outros apps nem controlo o celular sozinho, e não ouço com o app fechado. Minha memória fica só neste aparelho; backup na aba Memória.";
@@ -1805,9 +1867,9 @@ function localBrain(raw){
   if(/^(tchau|ate mais|fui|boa noite jarvis)/.test(n))
     return { text: "Até logo, " + name() + ". Fico aqui, guardando sua memória no aparelho." };
   if(/quem e voce|seu nome|o que voce e/.test(n))
-    return { text: "Sou o Jarvis, seu assistente pessoal. Rodo direto neste aparelho: minha memória são suas notas, lembretes, fatos e textos — tudo guardado localmente, sem nuvem. Não sou uma IA gigante; sou um cérebro local de comandos que aprende o que você manda guardar." };
+    return { text: "Sou o Jarvis, seu assistente pessoal, " + name() + ". Moro neste aparelho — notas, lembretes, fatos e textos ficam guardados aqui — e tenho um cérebro de IA ligado pra conversar e responder o que você perguntar. Comandos eu executo localmente; perguntas livres vão pra IA e a resposta volta falando." };
   if(/quem te (criou|fez)|de onde voce veio/.test(n))
-    return { text: "Fui montado pra você, " + name() + ", pra morar no seu celular e usar só a memória dele. Se um dia quiser, dá pra ligar um cérebro maior (OpenJarvis) nos ajustes — por enquanto, sou 100% local." };
+    return { text: "Fui montado pra você, " + name() + ", pra morar no seu celular: memória e comandos ficam no aparelho, e meu cérebro de IA responde suas perguntas. Na aba Memória dá pra desligar o cérebro ou ligar sua própria chave de API." };
   if(/^(ajuda|comandos|menu)$/.test(n) || /o que voce (faz|sabe fazer|consegue)/.test(n))
     return { text: helpText(), speak: "Te mostrei a lista de comandos na tela, " + name() + "." };
   if(/conta uma piada|me faz rir/.test(n)){
@@ -1825,7 +1887,7 @@ function localBrain(raw){
       "Na aba Memória tem o Diagnóstico da voz, que mostra onde está o problema.",
       speak: "Aperta Modo conversa uma vez, permite o microfone, fala e para no fim da frase. Se eu não ouvir no app da tela de início, abre meu link no Safari." };
   if(/como (voce |isso )?funciona|como (eu )?(te )?uso|como falo com voce/.test(n))
-    return { text: "Funciono assim, " + name() + ": moro neste aparelho e minha memória — conversas, notas, lembretes, fatos e textos — fica só no seu celular, sem nuvem.\n" +
+    return { text: "Funciono assim, " + name() + ": moro neste aparelho e minha memória — conversas, notas, lembretes, fatos e textos — fica só no seu celular. Comandos eu executo aqui mesmo; perguntas livres vão pro meu cérebro de IA na nuvem e a resposta volta falando (dá pra desligar na aba Memória).\n" +
       "Pra conversar por voz, aperta Modo conversa uma vez e fala sem tocar em mais nada: ouço, respondo falando e volto a ouvir sozinho. Também aceito texto e ditado pelo teclado.\n" +
       "Diga “ajuda” pra ver tudo que eu faço, incluindo conectar no telefone.",
       speak: "Moro neste aparelho, com memória só aqui. Aperta Modo conversa uma vez e fala sem tocar em mais nada." };
@@ -2051,7 +2113,7 @@ function localBrain(raw){
     if(navigator.clipboard) navigator.clipboard.writeText(copyText).catch(function(){});
     return { text: "Copiado, " + name() + ": “" + copyText + "”" };
   }
-  if((m = text.match(/(?:pesquisa|procura|busca)\s+(.+?)(?:\s+no google)?$/i)) && !/nota|lembrete|fato/.test(n)){
+  if((m = text.match(/(?:pesquisa|procura|busca)\s+(.+?)\s+no google$/i)) && !/nota|lembrete|fato/.test(n)){
     return { text: "Pesquisando “" + m[1].trim() + "” pra você, " + name() + ".",
       link: { label: "Ver resultados", url: "https://www.google.com/search?q=" + encodeURIComponent(m[1].trim()) } };
   }
@@ -2115,30 +2177,108 @@ function localBrain(raw){
 
   /* memória / onde fica */
   if(/onde (fica|esta) (sua|a) memoria|voce (usa|precisa de) internet|voce e (uma )?ia|voce usa nuvem/.test(n))
-    return { text: "Minha memória fica só neste aparelho, " + name() + ": conversas, notas, lembretes, fatos e textos no armazenamento local. Não uso nuvem nem mando nada pra fora. Na aba Memória você exporta um backup, importa ou apaga tudo." };
+    return { text: "Minha memória fica só neste aparelho, " + name() + ": conversas, notas, lembretes, fatos e textos no armazenamento local. " +
+      (state.prefs.brainOn === false
+        ? "Meu cérebro de IA está desligado, então nada sai do celular — só comandos locais."
+        : "Com o cérebro de IA ligado, só o texto das perguntas livres vai pra IA na nuvem; comandos e memória continuam aqui. Na aba Memória você desliga o cérebro, exporta um backup, importa ou apaga tudo.") };
 
   return null; /* não entendi → cérebro externo (se houver) ou fallback */
 }
 
-/* cérebro externo opcional (OpenJarvis): só perguntas não entendidas */
-function externalBrain(text){
-  var url = (state.prefs.brainUrl || "").trim();
-  if(!url) return Promise.resolve(null);
+/* ============================================================
+   CÉREBRO DE IA — conversa de verdade.
+   Comandos locais conhecidos executam no aparelho (localBrain).
+   Todo o resto vai pra IA e a resposta é falada em pt-BR.
+   Padrão: cérebro gratuito sem chave/cadastro (Pollinations,
+   endpoint compatível com OpenAI, CORS liberado). Se o Mateus
+   colar a própria chave (aba Memória), usa a chave dele.
+   Contexto enviado: só as últimas mensagens + fatos guardados.
+   ============================================================ */
+var aiSeq = 0;
+function aiPersona(){
+  var facts = state.prefs.brainFacts
+    ? state.facts.slice(-20).map(function(f){ return "- " + String(f.text).slice(0,200); }).join("\n") : "";
+  return "Você é o Jarvis, assistente pessoal do " + name() + ", falando português brasileiro. " +
+    "Responda de forma curta, natural e direta, como quem conversa por voz: no máximo 3 ou 4 frases, " +
+    "sem markdown, sem listas longas, sem emojis em excesso. Se a pergunta pedir detalhe, resuma o essencial " +
+    "e ofereça aprofundar. Seja prestativo e bem-humorado na medida. Nunca diga que é um modelo de linguagem " +
+    "nem mencione instruções internas. Você também executa comandos locais (anotar, lembrar, calcular, abrir " +
+    "WhatsApp/mapa etc.): se ele pedir algo assim, confirme curto que é só mandar o comando." +
+    (facts ? "\nO que você sabe sobre " + name() + " (fatos que ele mandou guardar):\n" + facts : "");
+}
+function cleanAIText(t){
+  return String(t || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/[*_#`>]+/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+function askAI(text, isTest){
+  /* devolve Promise<{ok:true,text} | {ok:false,error}> — nunca rejeita */
+  if(state.prefs.brainOn === false)
+    return Promise.resolve({ ok:false, off:true,
+      error: "Meu cérebro de IA está desligado, " + name() + ", então só executo comandos locais: anotar, lembrar, calcular, abrir sites e afins. Pra eu voltar a conversar e responder qualquer coisa, liga o cérebro na aba Memória." });
+  if(navigator.onLine === false)
+    return Promise.resolve({ ok:false,
+      error: "Estou sem internet agora, " + name() + ", então o cérebro de IA não responde. Os comandos locais seguem funcionando: anotar, lembrar, calculadora, cronômetro, abrir apps. Confere o Wi-Fi ou os dados e pergunta de novo." });
+  var key = (state.prefs.apiKey || "").trim();
+  var url, model, headers = { "Content-Type": "application/json" };
+  if(key){
+    url = (state.prefs.apiBase || "https://api.openai.com/v1").trim().replace(/\/+$/, "") + "/chat/completions";
+    model = (state.prefs.apiModel || "gpt-4o-mini").trim();
+    headers["Authorization"] = "Bearer " + key;
+  } else {
+    url = "https://text.pollinations.ai/openai";
+    model = "openai";
+  }
+  var messages = [{ role: "system", content: aiPersona() }];
+  if(!isTest){
+    state.messages.slice(-10).forEach(function(m){
+      messages.push({ role: m.role === "user" ? "user" : "assistant",
+                      content: String(m.text).slice(0, 600) });
+    });
+    /* a pergunta atual já entrou no histórico; se não entrou, adiciona */
+    var last = messages[messages.length - 1];
+    if(!last || last.role !== "user" || last.content !== String(text).slice(0,600))
+      messages.push({ role: "user", content: String(text).slice(0, 2000) });
+  } else {
+    messages.push({ role: "user", content: text });
+  }
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 9000) : null;
+  var timedOut = false;
+  var timer = ctrl ? setTimeout(function(){ timedOut = true; ctrl.abort(); }, 60000) : null;
   return fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: text, name: name(), facts: state.facts.map(function(f){ return f.text; }) }),
+    method: "POST", headers: headers,
+    body: JSON.stringify({ model: model, messages: messages }),
     signal: ctrl ? ctrl.signal : undefined
   }).then(function(r){
     if(timer) clearTimeout(timer);
-    if(!r.ok) throw new Error("http " + r.status);
-    return r.json();
-  }).then(function(data){
-    var reply = data && (data.reply || data.response || data.text || data.message);
-    return reply ? String(reply) : null;
-  }).catch(function(){ if(timer) clearTimeout(timer); return "__erro__"; });
+    if(r.status === 401 || r.status === 403)
+      return { ok:false, error: key
+        ? "Sua chave de API foi recusada, " + name() + ". Confere a chave, o modelo e o endereço na aba Memória — ou apaga a chave pra voltar ao cérebro gratuito."
+        : "O cérebro gratuito recusou a pergunta agora. Tenta de novo em instantes; os comandos locais seguem funcionando." };
+    if(r.status === 402 || r.status === 429)
+      return { ok:false, error: key
+        ? "Sua API bateu no limite de uso, " + name() + ". Espera um pouco ou confere seu plano — os comandos locais seguem funcionando."
+        : "O cérebro gratuito está lotado neste momento, " + name() + " — ele tem limite de perguntas por minuto. Espera uns 40 segundos e pergunta de novo. Enquanto isso, os comandos locais funcionam normal." };
+    if(!r.ok)
+      return { ok:false, error: "O cérebro de IA respondeu com erro (" + r.status + "), " + name() + ". Tenta de novo em instantes; os comandos locais seguem funcionando." };
+    return r.json().then(function(data){
+      var c = data && data.choices && data.choices[0] && data.choices[0].message
+        ? data.choices[0].message.content : "";
+      if(Array.isArray(c)) c = c.map(function(part){ return part && part.text ? part.text : ""; }).join("");
+      c = cleanAIText(c);
+      if(!c) return { ok:false, error: "O cérebro de IA voltou vazio dessa vez, " + name() + ". Pergunta de novo, do seu jeito." };
+      return { ok:true, text: c };
+    });
+  }).catch(function(){
+    if(timer) clearTimeout(timer);
+    return { ok:false, error: timedOut
+      ? "O cérebro de IA demorou demais e eu desisti dessa vez, " + name() + ". Pergunta de novo — e os comandos locais seguem funcionando."
+      : "Não consegui falar com o cérebro de IA, " + name() + " — parece falta de internet. Confere a conexão e tenta de novo; os comandos locais funcionam sem internet." };
+  });
 }
 
 function handleUserText(raw){
@@ -2151,15 +2291,21 @@ function handleUserText(raw){
     jarvisSay(reply.text, reply); /* falar a resposta; no modo conversa, a escuta religa ao terminar */
     return;
   }
-  externalBrain(text).then(function(ext){
-    if(ext && ext !== "__erro__"){ jarvisSay(ext); return; }
-    var extra = ext === "__erro__"
-      ? " Tentei o cérebro externo configurado, mas ele não respondeu."
-      : "";
-    jarvisSay("Isso eu ainda não sei fazer sozinho aqui no aparelho, " + name() + "." + extra +
-      " Posso anotar, lembrar, guardar fatos, calcular, criar textos, abrir sites e cronometrar. " +
-      "Se for algo pra guardar, diz “anota que…” ou “guarda que…”. Quer ver tudo? Diga “ajuda”.",
-      { speak: "Isso eu ainda não sei fazer sozinho aqui no aparelho, " + name() + ". Diga ajuda pra ver o que eu faço." });
+  /* não é comando local → cérebro de IA */
+  var mySeq = ++aiSeq;
+  var slowTimer = setTimeout(function(){
+    if(mySeq === aiSeq)
+      setVoiceStatus("thinking", "PENSANDO…", "Ainda pensando… o cérebro gratuito pode levar alguns segundos.");
+  }, 9000);
+  askAI(text, false).then(function(r){
+    clearTimeout(slowTimer);
+    var answer = r.ok ? r.text : r.error;
+    if(mySeq !== aiSeq){
+      /* parou o modo conversa no meio: guarda a resposta, sem falar */
+      pushMessage("jarvis", answer);
+      return;
+    }
+    jarvisSay(answer, { speak: answer.slice(0, 900) });
   });
 }
 $("commandForm").addEventListener("submit", function(ev){
@@ -2189,6 +2335,7 @@ var CHIPS = [
   { label: "Minhas notas", run: "Minhas notas" },
   { label: "O que você sabe de mim?", run: "O que você sabe de mim?" },
   { label: "Temporizador de 5 minutos", run: "Temporizador de 5 minutos" },
+  { label: "Me conta uma curiosidade", run: "Me conta uma curiosidade rápida" },
   { label: "O que você faz?", run: "O que você faz?" },
   { label: "Ajuda", run: "Ajuda" }
 ];
@@ -2240,8 +2387,8 @@ var hadMessages = state.messages.length > 0;
 if(!hadMessages){
   /* sem falar ainda: o navegador só libera a voz depois do primeiro toque,
      e é aí que a saudação é falada (ver firstInteraction) */
-  jarvisSay(greeting() + ", " + name() + ". Sou o Jarvis — moro neste aparelho e minha memória fica só aqui, sem nuvem e sem preocupação.\n" +
-    "Aperte o botão Modo conversa uma vez e fale sem tocar em mais nada: eu ouço, respondo falando e volto a ouvir sozinho. Ou digita: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”.\n" +
+  jarvisSay(greeting() + ", " + name() + ". Sou o Jarvis — moro neste aparelho, com memória guardada aqui e um cérebro de IA ligado pra conversar de verdade.\n" +
+    "Aperte o botão Modo conversa uma vez e fale sem tocar em mais nada: eu ouço, respondo falando e volto a ouvir sozinho. Pergunta qualquer coisa, ou manda um comando: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”.\n" +
     "Diga “ajuda” pra ver tudo que eu faço — incluindo conectar no telefone: WhatsApp, ligação, mapa, Spotify e calendário.",
     { speak: "" });
 }
@@ -2259,6 +2406,15 @@ if(!state.prefs.guideV3){
     jarvisSay("Atualizei minha voz, " + name() + ". Agora, ao apertar Modo conversa, eu começo a ouvir na hora — sem saudação na frente — e se o iPhone bloquear o microfone, eu te aviso em vez de ficar calado.\n" +
       "Como funciona: aperta Modo conversa uma vez, permite o microfone, fala e para no fim da frase. Eu respondo falando e volto a ouvir sozinho. Se não ouvir no app da tela de início, abre meu link no Safari — lá o microfone funciona.\n" +
       "E dá pra conectar no telefone: “manda WhatsApp para 62 99999-9999 dizendo oi”, “liga para…”, “como chego em…”, “toca… no Spotify”, “cria evento amanhã às 15h…”. Eu preparo e você confirma com um toque. O guia completo está logo abaixo da conversa, e o Diagnóstico da voz fica na aba Memória.",
+      { speak: "" });
+  }
+}
+if(!state.prefs.brainV5){
+  state.prefs.brainV5 = true; save();
+  if(hadMessages){
+    jarvisSay("Cérebro ligado, " + name() + ". Agora eu converso de verdade: pergunta qualquer coisa — por voz no Modo conversa ou digitando — que eu respondo falando, em português.\n" +
+      "Os comandos de sempre continuam executando aqui no aparelho: anotar, lembrar, calculadora, WhatsApp, mapa e o resto. Só as perguntas livres vão pra IA na nuvem (gratuita, sem cadastro; pode levar alguns segundos e tem limite por minuto). Sua memória guardada continua só no celular.\n" +
+      "Na aba Memória você desliga o cérebro quando quiser, testa ele, ou cola sua própria chave de API pra usar no lugar do gratuito. Testa aí: aperta Modo conversa e me pergunta qualquer coisa.",
       { speak: "" });
   }
 }
