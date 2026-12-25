@@ -122,6 +122,17 @@ button{cursor:pointer; min-height:40px}
 .convo-btn.on{background:linear-gradient(160deg,#8c2436,#571222); border-color:var(--danger);
   box-shadow:0 0 26px rgba(255,107,122,.4)}
 .convo-btn.on .s{color:#ffd9de}
+.voice-test-btn{width:100%; margin-top:12px; min-height:66px; border-radius:18px; border:1px solid var(--ok);
+  background:linear-gradient(160deg,rgba(10,92,64,.92),rgba(5,52,38,.92)); color:#eafff5; display:flex; align-items:center; gap:14px;
+  padding:12px 18px; text-align:left; box-shadow:0 0 22px rgba(61,255,176,.28)}
+.voice-test-btn svg{width:30px;height:30px;flex:none;color:var(--ok)}
+.voice-test-btn .t{display:block; font-family:Orbitron,sans-serif; font-weight:700; font-size:18px; letter-spacing:.08em}
+.voice-test-btn .s{display:block; font-size:14.5px; font-weight:600; color:#c9ffe6; margin-top:2px; line-height:1.35}
+.voice-test-btn:active{border-color:#baffdf}
+.voice-alert{display:none; margin-top:12px; border:1px solid rgba(255,209,102,.65); background:rgba(52,38,4,.6);
+  border-radius:16px; padding:13px 16px; font-size:15.5px; font-weight:600; line-height:1.5}
+.voice-alert.on{display:block}
+.voice-alert b{color:var(--warn)}
 .convo-status{margin:10px 2px 0; text-align:center; font-weight:700; font-size:16px; color:var(--muted); min-height:24px}
 .convo-status[data-mode="listening"]{color:var(--ok)}
 .convo-status[data-mode="speaking"],.convo-status[data-mode="thinking"]{color:var(--cyan2)}
@@ -316,6 +327,16 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
               <span class="s" id="convoBtnSub">Aperte uma vez e fale sem tocar em mais nada: ele ouve, responde falando e volta a ouvir sozinho.</span>
             </span>
           </button>
+          <button type="button" class="voice-test-btn" id="homeVoiceTestBtn" aria-label="Testar a voz do Jarvis agora">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+            <span>
+              <span class="t">Testar voz</span>
+              <span class="s">Toque pra ouvir minha voz agora. Se não sair som nesta tela, eu te mostro o caminho.</span>
+            </span>
+          </button>
+          <div class="voice-alert" id="voiceAlert" role="alert">
+            <b>Minha voz não saiu aqui.</b> Dentro desta tela embutida (dentro de outro app), o som pode ser bloqueado pelo iPhone. O caminho garantido é abrir o link do Jarvis no <b>Safari</b> e tocar em <b>Testar voz</b> lá. Antes, confira também o volume e a chavinha de silencioso do aparelho.
+          </div>
           <p class="convo-status" id="convoStatus" data-mode="idle" aria-live="polite">Modo conversa desligado. Aperte o botão e fale sem tocar em mais nada.</p>
 
           <form class="command" id="commandForm">
@@ -375,6 +396,7 @@ nav.tabs button.on::before{content:""; position:absolute; top:0; width:34px; hei
             <li>Pra parar: aperte <b>Parar</b> ou diga <b>“desliga o modo conversa”</b>.</li>
           </ol>
           <div class="warnbox"><b>Se ele não te ouvir:</b> no app da tela de início o iPhone costuma bloquear o microfone. Abra o mesmo link no <b>Safari</b> e aperte Modo conversa lá — ou toque no campo de texto e dite pelo <b>microfone do teclado</b>, que ele responde falando do mesmo jeito. Ele não ouve com o app fechado ou a tela apagada, e não acorda sozinho quando você chama “Jarvis”: precisa apertar o botão uma vez.</div>
+          <div class="warnbox"><b>Se você não ouvir ele:</b> toque no botão verde <b>Testar voz</b> na tela inicial. Dentro de uma tela embutida (dentro de outro app) o som pode ser bloqueado — o caminho garantido é abrir o link do Jarvis no <b>Safari</b>. Confira também o volume e a chavinha de silencioso do iPhone.</div>
           <h3 style="margin-top:16px">SOZINHO, AQUI NO APARELHO</h3>
           <ul>
             <li><b>Anota</b> — “anota que…” · <b>Lembra</b> — “me lembra de… amanhã às 9h”</li>
@@ -688,6 +710,10 @@ var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 var isStandalone = !!(window.navigator.standalone ||
   (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+/* tela embutida dentro de outro app (ex.: prévia do Muse): o iPhone pode
+   bloquear o som e o microfone aqui mesmo com tudo certo no código */
+var isEmbedded = false;
+try{ isEmbedded = window.self !== window.top; }catch(e){ isEmbedded = true; }
 /* No iPhone, o reconhecimento de voz costuma ser bloqueado no app da tela
    de início e dentro de outros apps — no Safari ele funciona. Quando isso
    acontece, a escuta fecha na hora; detectamos e avisamos em vez de
@@ -702,13 +728,28 @@ function micBlockedHint(){
 function showBanner(text){
   var b = $("banner"); b.textContent = text; b.classList.add("on");
 }
+/* Aviso quando a voz falha ou fica pendurada: dentro de tela embutida o
+   som pode ser bloqueado, e o caminho garantido é o Safari. Fica na tela
+   inicial até uma fala sair de verdade (aí some sozinho). */
+function showVoiceAlert(reason){
+  lastVoiceError = reason || lastVoiceError || "a voz não saiu";
+  var box = $("voiceAlert");
+  if(box) box.classList.add("on");
+  showBanner("Minha voz não saiu aqui. Nesta tela embutida o som pode ser bloqueado — abra o link do Jarvis no Safari e toque em Testar voz lá. Confira também o volume e a chavinha de silencioso.");
+  renderVoiceDiag();
+}
+function hideVoiceAlert(){
+  var box = $("voiceAlert");
+  if(box) box.classList.remove("on");
+}
 var speaking = false, listening = false, convoOn = false;
 var recog = null, recogMode = null;
 var heardFinal = "", heardInterim = "", suppressHeard = false;
 var consecutiveErrors = 0, noSpeechCount = 0, instantEnds = 0;
 var lastVoiceError = "", recogStartedAt = 0, currentUtterance = null;
 var restartTimer = null, speechWatchdog = null, speechResumeInt = null, speechSeq = 0;
-var pendingConvoStart = false, pendingSingleStart = false;
+var speechStartWatchdog = null, speechUnlocked = false, unlockAudioCtx = null;
+var pendingConvoStart = false, pendingSingleStart = false, pendingTestNotice = false;
 var greetedThisSession = false, interacted = false;
 
 function setHud(mode, label){
@@ -758,6 +799,52 @@ function pickVoice(){
 }
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
 
+/* Desbloqueio do áudio: o iPhone só libera a voz depois de um toque do
+   usuário. No primeiro toque em qualquer botão, acordamos o AudioContext
+   e o speechSynthesis com uma fala silenciosa curtinha — assim as
+   respostas seguintes (que acontecem fora do toque, ex.: depois de ouvir
+   um comando) conseguem sair falando. Quem vai falar de verdade no
+   próprio toque (Testar voz) pula a fala silenciosa e fala direto. */
+function unlockSpeech(withSilentUtterance){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){
+      if(!unlockAudioCtx) unlockAudioCtx = new AC();
+      if(unlockAudioCtx.state === "suspended") unlockAudioCtx.resume();
+      var src = unlockAudioCtx.createBufferSource();
+      src.buffer = unlockAudioCtx.createBuffer(1, 1, 22050);
+      src.connect(unlockAudioCtx.destination);
+      src.start(0);
+    }
+  }catch(e){}
+  if(!("speechSynthesis" in window) || speechUnlocked) return;
+  try{
+    speechSynthesis.resume();
+    speechSynthesis.getVoices();
+    if(!withSilentUtterance || speaking) return;
+    if(speechSynthesis.speaking || speechSynthesis.pending) return;
+    var u = new SpeechSynthesisUtterance(".");
+    u.lang = "pt-BR"; u.volume = 0; u.rate = 2;
+    var v = pickVoice(); if(v) u.voice = v;
+    u.onstart = u.onend = function(){ speechUnlocked = true; };
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* primeiro toque (ou tecla) em qualquer botão/controle desbloqueia a voz */
+function unlockOnAnyButton(ev){
+  var t = ev.target;
+  if(!t || !t.closest) return;
+  if(!t.closest("button,a,input,select,textarea,label")) return;
+  /* estes falam de verdade no próprio toque: só acorda, sem fala silenciosa */
+  var speaksOnTap = t.closest("#homeVoiceTestBtn,#testVoiceBtn,#voiceToggle");
+  unlockSpeech(!speaksOnTap);
+}
+document.addEventListener("pointerdown", unlockOnAnyButton, true);
+document.addEventListener("click", unlockOnAnyButton, true);
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" || ev.key === " ") unlockOnAnyButton(ev);
+}, true);
+
 function pauseListeningForSpeech(){
   /* pausa a escuta enquanto fala, pra não ouvir a própria voz */
   if(recog){
@@ -776,12 +863,20 @@ function finishSpeech(id){
   if(id !== speechSeq) return; /* fala antiga/cancelada: ignora */
   speaking = false;
   clearTimeout(speechWatchdog);
+  clearTimeout(speechStartWatchdog);
   if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
+  var testNotice = pendingTestNotice; pendingTestNotice = false;
   if(pendingConvoStart){ pendingConvoStart = false; activateConvo(); return; }
   if(pendingSingleStart){ pendingSingleStart = false; startListening("single"); return; }
   if(convoOn){
     setVoiceStatus("thinking", "OUVINDO…", "Voltando a ouvir…");
     scheduleRestart(450); /* folga pro eco da própria voz sumir */
+    if(testNotice) toast("Teste falado. Não ouviu? Confira o volume e a chavinha de silencioso — ou abra o link no Safari.");
+  } else if(testNotice){
+    /* a fala saiu, mas o aparelho pode estar mudo (silencioso/tela embutida):
+       isso nenhum código detecta, então o aviso fica na tela */
+    setVoiceStatus("idle", "PRONTO",
+      "Teste de voz falado. Não ouviu nada? Confira o volume e a chavinha de silencioso do iPhone — e se estiver nesta tela embutida, abra o link do Jarvis no Safari, onde a voz sai garantida.");
   } else {
     setVoiceStatus("idle", "PRONTO", idleDetail());
   }
@@ -798,10 +893,14 @@ function chunkSpeech(text){
   if(cur) chunks.push(cur.trim());
   return chunks.length ? chunks : [String(text)];
 }
-function speak(text){
+function speak(text, opts){
+  opts = opts || {};
   text = String(text == null ? "" : text).trim();
   if(!text || !state.prefs.voice || !("speechSynthesis" in window)){
-    /* nada falado (voz desligada/sem TTS): a conversa continua mesmo assim */
+    /* nada falado (voz desligada/sem TTS): a conversa continua mesmo assim,
+       mas se era pra falar e não há voz neste navegador, avisa na tela */
+    if(text && state.prefs.voice && !("speechSynthesis" in window))
+      showVoiceAlert("voz não disponível neste navegador");
     var idleId = ++speechSeq;
     setTimeout(function(){ finishSpeech(idleId); }, 60);
     return;
@@ -809,22 +908,65 @@ function speak(text){
   pauseListeningForSpeech();
   var myId = ++speechSeq;
   var chunks = chunkSpeech(text), idx = 0;
+  var startedAny = false, failed = false, doneFlag = false;
   speaking = true;
-  setVoiceStatus("speaking", "FALANDO…", "Falando…");
+  setVoiceStatus("speaking", "FALANDO…", speechUnlocked ? "Falando…" : "Ligando a voz…");
+  function done(){
+    if(doneFlag) return;
+    doneFlag = true;
+    currentUtterance = null;
+    finishSpeech(myId);
+  }
+  function fail(reason){
+    if(doneFlag || myId !== speechSeq) return;
+    failed = true;
+    showVoiceAlert(reason);
+    try{ speechSynthesis.cancel(); }catch(e){}
+    done();
+  }
   function next(){
-    if(myId !== speechSeq) return; /* fala cancelada/trocada */
-    if(idx >= chunks.length){ currentUtterance = null; finishSpeech(myId); return; }
+    if(doneFlag || myId !== speechSeq) return; /* fala cancelada/trocada */
+    if(idx >= chunks.length){
+      if(opts.isTest && startedAny && !failed) pendingTestNotice = true;
+      done();
+      return;
+    }
     var u = new SpeechSynthesisUtterance(chunks[idx++]);
     currentUtterance = u; /* segura a referência: sem isso alguns navegadores perdem a fala */
-    u.lang = "pt-BR"; u.rate = 1.02; u.pitch = 0.92;
+    u.lang = "pt-BR"; u.rate = 1.02; u.pitch = 0.92; u.volume = 1;
     var v = pickVoice(); if(v) u.voice = v;
     u.onstart = function(){
-      if(myId === speechSeq) setVoiceStatus("speaking", "FALANDO…", "Falando…");
+      if(doneFlag || myId !== speechSeq) return;
+      startedAny = true;
+      speechUnlocked = true;
+      hideVoiceAlert();
+      clearTimeout(speechStartWatchdog);
+      setVoiceStatus("speaking", "FALANDO…", "Falando…");
     };
-    u.onend = u.onerror = function(){ if(myId === speechSeq) next(); };
+    u.onend = function(){ if(myId === speechSeq) next(); };
+    u.onerror = function(ev){
+      if(doneFlag || myId !== speechSeq) return;
+      var err = (ev && ev.error) || "erro";
+      if(err === "interrupted" || err === "canceled"){ next(); return; }
+      fail("a voz falhou (" + err + ")");
+    };
+    try{ speechSynthesis.resume(); }catch(e){}
     try{ speechSynthesis.speak(u); }
-    catch(e){ finishSpeech(myId); }
+    catch(e){ fail("a voz falhou ao começar"); }
   }
+  /* Se a fala nunca começa (bloqueio da tela embutida, som travado),
+     avisa na tela em vez de ficar mudo fingindo que falou. */
+  clearTimeout(speechStartWatchdog);
+  speechStartWatchdog = setTimeout(function(){
+    if(doneFlag || myId !== speechSeq || !speaking || startedAny) return;
+    var busy = false;
+    try{ busy = speechSynthesis.speaking || speechSynthesis.pending; }catch(e){}
+    if(!busy){ fail("a voz não começou"); return; }
+    speechStartWatchdog = setTimeout(function(){
+      if(doneFlag || myId !== speechSeq || !speaking || startedAny) return;
+      fail("a voz ficou pendurada sem começar");
+    }, 2700);
+  }, 1800);
   /* Só cancela se já houver fala — cancelar e falar no mesmo instante
      faz o iPhone engolir a fala em silêncio. Se cancelou, espera um pouco. */
   var wasBusy = false;
@@ -833,12 +975,12 @@ function speak(text){
     try{ speechSynthesis.cancel(); }catch(e){}
     setTimeout(next, 220);
   } else next();
-  /* alguns navegadores travam o onend: watchdog destrava e religa a escuta */
+  /* alguns navegadores travam o onend: watchdog destrava, avisa na tela
+     e religa a escuta do modo conversa */
   clearTimeout(speechWatchdog);
   speechWatchdog = setTimeout(function(){
-    if(myId === speechSeq && speaking){
-      try{ speechSynthesis.cancel(); }catch(e){}
-      finishSpeech(myId);
+    if(myId === speechSeq && speaking && !doneFlag){
+      fail(startedAny ? "a voz travou no meio da fala" : "a voz ficou pendurada sem começar");
     }
   }, Math.min(90000, 4000 + text.length * 110));
   if(speechResumeInt) clearInterval(speechResumeInt);
@@ -857,6 +999,7 @@ function setVoice(on, announce){
   if(!on){
     speechSeq++; speaking = false;
     clearTimeout(speechWatchdog);
+    clearTimeout(speechStartWatchdog);
     if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
     if("speechSynthesis" in window) speechSynthesis.cancel();
     if(convoOn) scheduleRestart(400);
@@ -1037,6 +1180,7 @@ function stopConvo(opts){
   }
   speechSeq++; speaking = false;
   clearTimeout(speechWatchdog);
+  clearTimeout(speechStartWatchdog);
   if(speechResumeInt){ clearInterval(speechResumeInt); speechResumeInt = null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
   updateConvoUI();
@@ -1049,21 +1193,33 @@ $("convoBtn").addEventListener("click", function(){
 $("convoStopBtn").addEventListener("click", function(){ stopConvo(); });
 function renderVoiceDiag(){
   var box = $("voiceDiag"); if(!box) return;
-  var modo = isStandalone ? "app da tela de início" : "navegador";
+  var modo = isEmbedded ? "tela embutida dentro de outro app"
+    : isStandalone ? "app da tela de início" : "navegador";
   box.innerHTML =
     "<div>Microfone direto: <b>" + (Recognition ? "disponível neste navegador" : "não disponível neste navegador") + "</b></div>" +
     "<div>Voz dele: <b>" + (("speechSynthesis" in window) ? (state.prefs.voice ? "ligada" : "desligada nos ajustes") : "não disponível neste navegador") + "</b></div>" +
+    "<div>Som desbloqueado neste aparelho: <b>" + (speechUnlocked ? "sim, já saiu voz aqui" : "ainda não — toque em Testar voz na tela inicial") + "</b></div>" +
     "<div>Você está usando: <b>" + modo + (isIOS ? " (iPhone/iPad)" : "") + "</b></div>" +
     "<div>Último problema de voz: <b>" + esc(lastVoiceError || "nenhum nesta sessão") + "</b></div>" +
-    (isIOS && isStandalone
+    (isEmbedded
+      ? "<div style='margin-top:6px'>Nesta tela embutida o iPhone pode bloquear o som e o microfone. O caminho garantido é abrir o link do Jarvis no <b>Safari</b> e usar ele lá.</div>"
+      : isIOS && isStandalone
       ? "<div style='margin-top:6px'>Neste modo o iPhone costuma bloquear o microfone. Pra conversar por voz, abra o link do Jarvis no <b>Safari</b> e aperte Modo conversa lá. Aqui no app, dite pelo microfone do teclado.</div>"
       : "");
 }
-$("testVoiceBtn").addEventListener("click", function(){
+/* Testar voz (tela inicial e aba Memória): este toque desbloqueia o
+   áudio e ele fala uma frase curta na hora. Se a fala falhar ou ficar
+   pendurada, o aviso aparece na tela (ver showVoiceAlert). */
+function runVoiceTest(){
   if(!state.prefs.voice) setVoice(true, false);
-  speak("Teste de voz, " + name() + ". Se você está me ouvindo, minha voz está funcionando. Aperte Modo conversa e fala comigo.");
-  toast("Falando o teste… se não ouvir nada, confira o volume e a chavinha de silencioso do iPhone.");
-});
+  hideVoiceAlert();
+  unlockSpeech(false);
+  if(!("speechSynthesis" in window)){ showVoiceAlert("voz não disponível neste navegador"); return; }
+  speak("Olá, " + name() + ". Eu sou o Jarvis e minha voz está funcionando.", { isTest: true });
+  toast("Falando o teste… se não ouvir nada, confira o aviso na tela, o volume e a chavinha de silencioso.");
+}
+$("homeVoiceTestBtn").addEventListener("click", runVoiceTest);
+$("testVoiceBtn").addEventListener("click", runVoiceTest);
 $("testMicBtn").addEventListener("click", function(){
   showView("home");
   if(!convoOn) activateConvo();
@@ -1084,7 +1240,7 @@ function firstInteraction(ev){
   if(!state.prefs.voice || greetedThisSession) return;
   var t = ev && ev.target;
   if(t && t.closest && t.closest("#voiceToggle,#voiceToggle2")) return;
-  if(t && t.closest && t.closest("#convoBtn,#micBtn,#convoStopBtn,#testVoiceBtn,#testMicBtn")){
+  if(t && t.closest && t.closest("#convoBtn,#micBtn,#convoStopBtn,#testVoiceBtn,#homeVoiceTestBtn,#testMicBtn")){
     greetedThisSession = true; /* quem apertou pra falar não espera saudação */
     return;
   }
@@ -1550,6 +1706,7 @@ $("downloadAppBtn").addEventListener("click", function(){
     var el = clone.querySelector(sel); if(el) el.innerHTML = "";
   });
   var banner = clone.querySelector("#banner"); if(banner){ banner.classList.remove("on"); banner.textContent = ""; }
+  var valert = clone.querySelector("#voiceAlert"); if(valert) valert.classList.remove("on");
   var cbar = clone.querySelector("#convoBar"); if(cbar) cbar.classList.remove("on");
   var cbtn = clone.querySelector("#convoBtn"); if(cbtn){ cbtn.classList.remove("on"); cbtn.setAttribute("aria-pressed","false"); }
   var cbody = clone.querySelector("body"); if(cbody) cbody.classList.remove("convo-on");
@@ -2087,6 +2244,14 @@ if(!hadMessages){
     "Aperte o botão Modo conversa uma vez e fale sem tocar em mais nada: eu ouço, respondo falando e volto a ouvir sozinho. Ou digita: “anota que…”, “me lembra de… amanhã às 9h”, “guarda que…”, “quanto é 15% de 200”.\n" +
     "Diga “ajuda” pra ver tudo que eu faço — incluindo conectar no telefone: WhatsApp, ligação, mapa, Spotify e calendário.",
     { speak: "" });
+}
+if(!state.prefs.voiceTestV4){
+  state.prefs.voiceTestV4 = true; save();
+  if(hadMessages){
+    jarvisSay("Reforcei minha voz, " + name() + ". Na tela inicial agora tem um botão verde grande, Testar voz: toca nele que eu desbloqueio o som e falo na hora — “Olá, " + name() + ". Eu sou o Jarvis e minha voz está funcionando.”\n" +
+      "Se você está me abrindo dentro de uma tela embutida (dentro de outro app) e não sai som, não é você: o iPhone pode bloquear o áudio aí dentro. Nesse caso eu mostro um aviso na tela, e o caminho garantido é abrir meu link no Safari e tocar em Testar voz lá. Confira também o volume e a chavinha de silencioso.",
+      { speak: "" });
+  }
 }
 if(!state.prefs.guideV3){
   state.prefs.guideV3 = true; save();
